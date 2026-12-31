@@ -1793,7 +1793,7 @@
   "D'argent au pommier de sinople fruité de gueules": "Argent, an apple tree vert fructed gules",
   "D'argent au sarment de sinople feuillé du même, fruité d'azur se roulant autour d'un échalas de gueules": "Argent, a vine vert leaved of the same, fructed azure, entwined around a stake gules",
   "D'or au cor renversé de sable posé en barre": "Or, a horn reversed sable bendwise sinister",
-  "D'or à un ours passant de sable, vilené et lampassé de gueules, senestré d'une croisette d'argent": "Or, a bear passant sable, pizzled and langued gules, with a small cross argent to sinister",
+  "D'or à un ours passant de sable, vilené et lampassé de gueules, senestré d'une croisette de sable": "Or, a bear passant sable, pizzled and langued gules, with a small cross sable to sinister",
   "De sinople à une rose d'argent feuillée de deux feuilles du même": "Vert, a rose argent with two leaves of the same",
   "Coupé de sable et d'or à deux aigles de l'un et l'autre": "Per fess sable and or, two eagles counterchanged",
   "De gueules au buste de Maure de profil au naturel, tortillé d'argent et habillé d'azur au col d'or": "Gules, a Moor's bust in profile proper, wreathed argent and clad azure with a collar or",
@@ -3799,6 +3799,17 @@
     "Ébauche à ajuster dans l'Atelier : un poisson d'argent pour la truite au naturel": "Draft to adjust in the Atelier: a silver fish for the natural trout",
     "Ébauche à ajuster dans l'Atelier : l'écusson n'a que Bouillon, sans la moitié d'Auvergne": "Draft to adjust in the Atelier: the inescutcheon only has Bouillon, without the half of Auvergne",
     "Ébauche à ajuster dans l'Atelier : six billettes, la septième du canton manque": "Draft to adjust in the Atelier: six billets, the seventh in the canton is missing",
-    "Ébauche à ajuster dans l'Atelier : la porte n'est pas d'argent, l'Atelier colore d'un seul émail porte et fenêtres": "Draft to adjust in the Atelier: the door is not silver, the Atelier uses one tincture for door and windows"
+    "Ébauche à ajuster dans l'Atelier : la porte n'est pas d'argent, l'Atelier colore d'un seul émail porte et fenêtres": "Draft to adjust in the Atelier: the door is not silver, the Atelier uses one tincture for door and windows",
+    "Ébauche à ajuster dans l'Atelier : le sanglier saillant est dessiné passant, redressé.": "Draft to adjust in the Atelier: the salient boar is drawn passant, tilted upright.",
+    "Ébauche à ajuster dans l'Atelier : la chaîne qui relie les clés n'est pas dessinée.": "Draft to adjust in the Atelier: the chain linking the keys isn't drawn.",
+    "Ébauche à ajuster dans l'Atelier : la langue et les griffes de gueules ne sont pas dessinées.": "Draft to adjust in the Atelier: the gules tongue and claws aren't drawn.",
+    "Ébauche à ajuster dans l'Atelier : les sapins sont posés au-dessus du mont, et non dessus.": "Draft to adjust in the Atelier: the firs stand above the mount rather than on it.",
+    "Ébauche à ajuster dans l'Atelier : l'écu est dessiné parti, alors que l'image n'a pas de trait de partition.": "Draft to adjust in the Atelier: the shield is drawn per pale, whereas the image has no dividing line.",
+    "Ébauche à ajuster dans l'Atelier : la fasce est échiquetée de deux tires, comme sur l'image (le texte en dit trois).": "Draft to adjust in the Atelier: the fess is chequy of two rows, as on the image (the text says three).",
+    "Ébauche à ajuster dans l'Atelier : les têtes de léopard sont dessinées sans couronne ni langue de gueules.": "Draft to adjust in the Atelier: the leopards' heads are drawn without crowns or gules tongues.",
+    "Ébauche à ajuster dans l'Atelier : la couronne posée sur l'écu n'est pas reprise.": "Draft to adjust in the Atelier: the crown set on the shield isn't included.",
+    "Ébauche à ajuster dans l'Atelier : les griffes sont de gueules, comme le feu (le texte les dit d'or).": "Draft to adjust in the Atelier: the claws are gules, like the fire (the text says or).",
+    "Ébauche à ajuster dans l'Atelier : le croissant est posé sur l'aigle, sans la croix qui le surmonte.": "Draft to adjust in the Atelier: the crescent is set on the eagle, without the cross above it.",
+    "Ébauche à ajuster dans l'Atelier : un arbre de sinople à la place du chêne au naturel (fût brun, racines).": "Draft to adjust in the Atelier: a vert tree instead of the oak proper (brown trunk, roots)."
  }
 }

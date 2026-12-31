@@ -1425,8 +1425,7 @@
     "licurl": "https://creativecommons.org/licenses/by/2.5",
     "groupe": "marechaux",
     "meta": "v. 1435–1499 · maréchal de France",
-    "desc": "Fils de Robert de Baudricourt, le capitaine de Vaucouleurs qui envoya Jeanne d'Arc au roi.",
-    "aVerifier": true
+    "desc": "Fils de Robert de Baudricourt, le capitaine de Vaucouleurs qui envoya Jeanne d'Arc au roi."
   },
   {
     "nom": "Jean Caraccioli",
@@ -1759,8 +1758,7 @@
     "licurl": "https://creativecommons.org/licenses/by/3.0",
     "groupe": "marechaux",
     "meta": "1642–1701 · vice-amiral et maréchal de France",
-    "desc": "Le vainqueur de Béveziers, en 1690, est l'un des grands marins de Louis XIV.",
-    "aVerifier": true
+    "desc": "Le vainqueur de Béveziers, en 1690, est l'un des grands marins de Louis XIV."
   },
   {
     "nom": "Louis de Marillac",
@@ -2105,8 +2103,7 @@
     "licurl": "https://creativecommons.org/licenses/by-sa/2.5",
     "groupe": "eglise",
     "meta": "né en 1944 · cardinal québécois",
-    "desc": "Archevêque de Québec, puis préfet du dicastère pour les évêques.",
-    "aVerifier": true
+    "desc": "Archevêque de Québec, puis préfet du dicastère pour les évêques."
   },
   {
     "nom": "Carlo Maria Martini",
@@ -2445,8 +2442,7 @@
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
     "groupe": "reines",
     "meta": "1209–1272 · roi des Romains",
-    "desc": "Fils de Jean sans Terre, élu roi des Romains en 1257.",
-    "aVerifier": true
+    "desc": "Fils de Jean sans Terre, élu roi des Romains en 1257."
   },
   {
     "nom": "Jean III Sobieski",
@@ -2797,7 +2793,9 @@
     "groupe": "marechaux",
     "meta": "1389–1439 · maréchal de France",
     "desc": "Seigneur de Rochefort, il combat aux côtés de Jeanne d'Arc.",
-    "aVerifier": true
+    "atelier": "D'azur à dix besants d'or posés 3, 3, 3 et 1",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier",
+    "forme": "sannitique"
   },
   {
     "nom": "Héric de Beaujeu",
@@ -3152,8 +3150,7 @@
     },
     "auteur": "Chatsam",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Palamède",
@@ -3508,8 +3505,7 @@
     },
     "auteur": "Chatsam",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Dodinel le Sauvage",
@@ -3867,8 +3863,7 @@
     },
     "auteur": "Chatsam",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Courant de Roche Dure",
@@ -4217,8 +4212,7 @@
     },
     "auteur": "Sodacan",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Jean Beaufort",
@@ -4564,8 +4558,7 @@
     },
     "auteur": "Zardoz91",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Jacques d'Albon de Saint-André",

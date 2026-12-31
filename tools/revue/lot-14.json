@@ -1,0 +1,307 @@
+{
+ "lot": 14,
+ "titre": "Lot 14 : 50 cartes de plus sur les 1 047 nouvelles",
+ "texte": "Prises à intervalles réguliers, comme les lots précédents. « Me convient » la marque vérifiée ; « Modifier » ouvre tout : texte, réglages, forme, retrait de l'Atelier, commentaire pour Claude.",
+ "cartes": [
+  {
+   "g": "blasons",
+   "nom": "Porrentruy",
+   "verdict": "essai",
+   "avis": "Le sanglier saillant n'existe pas dans l'Atelier : le sanglier passant, redressé (an=40)."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Ribeaupierre",
+   "verdict": "fidele",
+   "avis": "Mêmes écussons, un peu plus petits que sur l'image (le réglage de taille ne les grandit pas)."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Courcy",
+   "verdict": "fidele",
+   "avis": "Mêmes aigles couronnées."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Chalus",
+   "verdict": "fidele",
+   "avis": "Même échiqueté."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Scorailles",
+   "verdict": "fidele",
+   "avis": "Mêmes bandes."
+  },
+  {
+   "g": "blasons",
+   "nom": "Valenciennes",
+   "verdict": "fidele",
+   "avis": "Même lion."
+  },
+  {
+   "g": "blasons",
+   "nom": "Guingamp",
+   "verdict": "fidele",
+   "avis": "Même fascé."
+  },
+  {
+   "g": "blasons",
+   "nom": "Ludwigshafen",
+   "verdict": "fidele",
+   "avis": "Même ancre."
+  },
+  {
+   "g": "blasons",
+   "nom": "Liverpool",
+   "verdict": "sans-dessin",
+   "avis": "Le cormoran tenant une algue n'est pas dans l'Atelier ; l'image montre en outre supports et cimier."
+  },
+  {
+   "g": "blasons",
+   "nom": "Montfermeil",
+   "verdict": "fidele",
+   "avis": "Mêmes roses."
+  },
+  {
+   "g": "blasons",
+   "nom": "La Chaux",
+   "verdict": "essai",
+   "avis": "Une croix dans chaque moitié, comme sur l'image (le blasonnement d'origine se lisait côte à côte)."
+  },
+  {
+   "g": "blasons",
+   "nom": "Poschiavo",
+   "verdict": "essai",
+   "avis": "Les deux clés en sautoir, sans la chaîne qui les relie."
+  },
+  {
+   "g": "blasons",
+   "nom": "Andermatt",
+   "verdict": "essai",
+   "avis": "L'ours passant et la croisette de sable au canton senestre (texte corrigé par vous)."
+  },
+  {
+   "g": "blasons",
+   "nom": "Menzingen",
+   "verdict": "essai",
+   "avis": "Trois sapins et le mont, agrandis ; les sapins ne sont pas posés sur le mont."
+  },
+  {
+   "g": "blasons",
+   "nom": "Vicomté de Carlat",
+   "verdict": "fidele",
+   "avis": "Même lion léopardé."
+  },
+  {
+   "g": "blasons",
+   "nom": "Gévaudan",
+   "verdict": "essai",
+   "avis": "Le semé remplit maintenant toute sa moitié : le moteur ne le resserre plus (Dijon, Lebrun et Mac Mahon en profitent aussi)."
+  },
+  {
+   "g": "blasons",
+   "nom": "Nouvelle-Aquitaine",
+   "verdict": "essai",
+   "avis": "Les pals ondés à dextre et le lion à senestre, sur un écu parti : l'image n'a pas de trait de partition."
+  },
+  {
+   "g": "blasons",
+   "nom": "Comté de La Marck",
+   "verdict": "essai",
+   "avis": "Fasce échiquetée de deux tires comme sur l'image ; le texte dit trois tires."
+  },
+  {
+   "g": "blasons",
+   "nom": "Principautés Fugger",
+   "verdict": "essai",
+   "avis": "Les deux fleurs de lys de l'un en l'autre, comme sur l'image."
+  },
+  {
+   "g": "blasons",
+   "nom": "Royaume de Dalmatie",
+   "verdict": "essai",
+   "avis": "Trois têtes de léopard, sans couronne : l'Atelier ne couronne pas ces têtes."
+  },
+  {
+   "g": "blasons",
+   "nom": "Åland",
+   "verdict": "essai",
+   "avis": "Le cerf passant ; la couronne au-dessus de l'écu est un ornement."
+  },
+  {
+   "g": "blasons",
+   "nom": "Lourdes",
+   "verdict": "sans-dessin",
+   "avis": "Trois tours dont celle du milieu plus haute, sommée d'une aigle tenant une truite, sur une champagne de montagnes et de rivière : hors de portée de l'Atelier."
+  },
+  {
+   "g": "blasons",
+   "nom": "Saint-Omer",
+   "verdict": "essai",
+   "avis": "La croix patriarcale dessinée en croix de Lorraine, deux traverses comme sur l'image."
+  },
+  {
+   "g": "blasons",
+   "nom": "Carcassonne",
+   "verdict": "sans-dessin",
+   "avis": "Portail flanqué de tours, écusson à l'agneau pascal : trop chargé pour l'Atelier."
+  },
+  {
+   "g": "blasons",
+   "nom": "Graz",
+   "verdict": "essai",
+   "avis": "La panthère héraldique de l'Atelier, couronnée, crachant le feu ; griffes de gueules (le texte les dit d'or)."
+  },
+  {
+   "g": "blasons",
+   "nom": "Riom",
+   "verdict": "essai",
+   "avis": "La lettre R et les deux fleurs de lys en chef."
+  },
+  {
+   "g": "blasons",
+   "nom": "Saxe-Anhalt",
+   "verdict": "sans-dessin",
+   "avis": "Burelé au crancelin, franc-canton à l'aigle, ours sur une muraille : l'Atelier ne sait pas poser la muraille ni le franc-canton sur un coupé."
+  },
+  {
+   "g": "blasons",
+   "nom": "Duché de Palatinat-Neubourg",
+   "verdict": "essai",
+   "avis": "Même écartelé : lion couronné de gueules et fuselé en bande."
+  },
+  {
+   "g": "blasons",
+   "nom": "Duché de Sagan",
+   "verdict": "essai",
+   "avis": "L'aigle au vol déployé, comme Dollendorf (vous) ; le croissant brochant, réduit, sans sa croix."
+  },
+  {
+   "g": "blasons",
+   "nom": "Seigneurie de Dagstuhl",
+   "verdict": "fidele",
+   "avis": "Même sautoir."
+  },
+  {
+   "g": "blasons",
+   "nom": "Seigneurie de Dollendorf",
+   "verdict": "essai",
+   "avis": "L'aigle au vol déployé, à votre demande."
+  },
+  {
+   "g": "blasons",
+   "nom": "Lachen",
+   "verdict": "sans-dessin",
+   "avis": "Le tau entouré d'un serpent n'est pas dans l'Atelier."
+  },
+  {
+   "g": "blasons",
+   "nom": "S-chanf",
+   "verdict": "sans-dessin",
+   "avis": "Cinq épis en éventail : l'Atelier les éparpille en sautoir, tout petits. Une gerbe d'or s'en approcherait, si vous l'acceptez."
+  },
+  {
+   "g": "blasons",
+   "nom": "Bussy-sur-Moudon",
+   "verdict": "sans-dessin",
+   "avis": "Le chaudron n'est pas dans l'Atelier."
+  },
+  {
+   "g": "blasons",
+   "nom": "Chêne-Bougeries",
+   "verdict": "essai",
+   "avis": "Un arbre de sinople à la place du chêne au naturel : à refuser si le chêne compte."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Seguin de Reyniès",
+   "verdict": "essai",
+   "avis": "Arbres réduits (q2.sz2=70, q3.sz2=70), à votre demande."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Cicon",
+   "verdict": "fidele",
+   "avis": "Même fasce."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille d'Andigné",
+   "verdict": "essai",
+   "avis": "Les aigles au vol déployé, à votre demande."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Hattstatt",
+   "verdict": "fidele",
+   "avis": "Même sautoir."
+  },
+  {
+   "g": "blasons",
+   "nom": "Famille de Chérade de Montbron",
+   "verdict": "fidele",
+   "avis": "Mêmes losanges."
+  },
+  {
+   "g": "personnages",
+   "nom": "Jean de Baudricourt",
+   "verdict": "fidele",
+   "avis": "Même lion couronné."
+  },
+  {
+   "g": "personnages",
+   "nom": "Tourville",
+   "verdict": "sans-dessin",
+   "avis": "Le senestrochère tenant une épée et le casque taré ne sont pas dans l'Atelier."
+  },
+  {
+   "g": "personnages",
+   "nom": "Marc Ouellet",
+   "verdict": "sans-dessin",
+   "avis": "La croix ancrée sur le mont se dessine, mais pas les deux fleurs de lys d'émaux différents qui l'accostent."
+  },
+  {
+   "g": "personnages",
+   "nom": "Richard de Cornouailles",
+   "verdict": "sans-dessin",
+   "avis": "L'Atelier ne sait pas charger une bordure de besants (Poitiers bute sur le même mot)."
+  },
+  {
+   "g": "personnages",
+   "nom": "Pierre de Rieux",
+   "verdict": "essai",
+   "avis": "Dix besants posés 3, 3, 3 et 1 : disposition apprise à l'Atelier pour ces armes."
+  },
+  {
+   "g": "personnages",
+   "nom": "Mordred",
+   "verdict": "fidele",
+   "avis": "Même aigle bicéphale, même chef."
+  },
+  {
+   "g": "personnages",
+   "nom": "Karados",
+   "verdict": "fidele",
+   "avis": "Même couronne."
+  },
+  {
+   "g": "personnages",
+   "nom": "Mirandon de la Tamise",
+   "verdict": "sans-dessin",
+   "avis": "Le moulin à vent n'est pas dans l'Atelier."
+  },
+  {
+   "g": "personnages",
+   "nom": "Roger de Clarendon",
+   "verdict": "sans-dessin",
+   "avis": "Les plumes d'autruche et le phylactère ne sont pas dans l'Atelier."
+  },
+  {
+   "g": "personnages",
+   "nom": "Guillaume de Joyeuse",
+   "verdict": "sans-dessin",
+   "avis": "Les hydres ne sont pas dans l'Atelier."
+  }
+ ]
+}

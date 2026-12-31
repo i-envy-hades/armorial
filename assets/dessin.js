@@ -75,7 +75,7 @@ function rcPts(s) {
   return out;
 }
 function ptsFor(s, m) {
-  if (s.nb === "seme") return SEME.map(([x, y, sc]) => [x, y, sc * +s.sz / 100]);
+  if (s.nb === "seme") return semePts(+s.sz / 100);
   let pts;
   if (s.iss === "t") pts = [[100 + ((HSIDE ? -50 : 50) - MAP.shx) / MAP.vpx, 116, 1.12]];                // demi-meuble : le centre de la figure sur le trait du parti
   else if (s.iss) pts = [[100, 204, MAP && MAP.coupe ? 1.5 : 1]];             // issant : le meuble, à demi caché par le bas de l'écu (dans le chef d'un coupé, il sort du trait, plus grand)
@@ -345,6 +345,17 @@ function vbOf(txt) {
 function useFor(m, id) { return m.file ? `<use href="#${id}" x="${m.box[0]}" y="${m.box[1]}" width="${m.box[2]}" height="${m.box[3]}"/>` : `<use href="#${id}"/>`; }
 
 const SEME = (() => { const p = []; for (let r = 0; r < 8; r++) for (let c = 0; c < 6; c++) p.push([16 + c * 36 + (r % 2 ? 18 : 0), 22 + r * 30, .17]); return p; })();
+/* un semé remplit sa case : dans une case du parti (MAP), placeAll resserre les positions (vpx, fpy) ; la grille s'étend alors au-delà de l'écu
+   jusqu'à couvrir toute la case une fois resserrée (même pas, même taille de figure), sinon le semé s'arrête avant le bas d'une moitié (Gévaudan) */
+function semePts(k) {
+  if (!MAP || !MAP.rect) return SEME.map(([x, y, sc]) => [x, y, sc * k]);
+  const [rx, ry, rw, rh] = MAP.rect, ox = MAP.cx - 100, oy = MAP.cy - 126;
+  const inv = (X, Y) => [100 + (X - ox - 100 - MAP.shx) / MAP.vpx, 126 + (Y - oy - 126 - MAP.shy) / MAP.fpy];
+  const [x0, y0] = inv(rx, ry), [x1, y1] = inv(rx + rw, ry + rh), p = [];
+  for (let r = Math.floor((y0 - 22) / 30) - 1; r <= Math.ceil((y1 - 22) / 30) + 1; r++)
+    for (let c = Math.floor((x0 - 16) / 36) - 2; c <= Math.ceil((x1 - 16) / 36) + 1; c++) p.push([16 + c * 36 + (r & 1 ? 18 : 0), 22 + r * 30, .17 * k]);
+  return p;
+}
 
 /* ---------- l'écu ---------- */
 /* flip : meuble contourné, retourné vers senestre (miroir autour de son axe) ; m.retourne : le fichier emprunté regarde à senestre, on le remet à dextre */

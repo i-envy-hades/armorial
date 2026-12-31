@@ -3128,8 +3128,10 @@
       "label": "Wikipédia, « Porrentruy »",
       "url": "https://fr.wikipedia.org/wiki/Porrentruy"
     },
-    "aVerifier": true,
-    "forme": "iberique"
+    "forme": "iberique",
+    "atelier": "D'argent au sanglier passant de sable",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : le sanglier saillant est dessiné passant, redressé.",
+    "atelierAjust": "an=40&sz=110"
   },
   {
     "nom": "Royaume de Thessalonique",
@@ -3436,7 +3438,7 @@
     "auteur": "Nomadic1",
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "atelierAjust": "sz=150"
   },
   {
     "nom": "Famille de Linange",
@@ -3740,8 +3742,7 @@
     },
     "auteur": "Kaliforniyka",
     "lic": "CC BY-SA 4.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
     "nom": "Famille de Longueval de Bucquoy",
@@ -4045,7 +4046,7 @@
     "auteur": "Jimmy44",
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "atelierAjust": "sz=80&sz2=85"
   },
   {
     "nom": "Famille d'Allonville",
@@ -4355,8 +4356,7 @@
     },
     "auteur": "ByacC",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Famille d'Hangest",
@@ -4665,8 +4665,7 @@
     "auteur": "S@m",
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "porteur": "Ville de Valenciennes (France)",
-    "aVerifier": true
+    "porteur": "Ville de Valenciennes (France)"
   },
   {
     "nom": "Épernay",
@@ -4978,8 +4977,7 @@
     "auteur": "Brieg",
     "lic": "CC BY-SA 3.0",
     "licurl": "http://creativecommons.org/licenses/by-sa/3.0",
-    "porteur": "Ville de Guingamp (France)",
-    "aVerifier": true
+    "porteur": "Ville de Guingamp (France)"
   },
   {
     "nom": "Sarcelles",
@@ -5291,8 +5289,7 @@
     "auteur": "Ville de Ludwigshafen",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Germany",
-    "porteur": "Ville de Ludwigshafen (Allemagne)",
-    "aVerifier": true
+    "porteur": "Ville de Ludwigshafen (Allemagne)"
   },
   {
     "nom": "Lucques",
@@ -5943,8 +5940,7 @@
     "auteur": "ZigeunerAlt",
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "porteur": "Ville de Montfermeil (France)",
-    "aVerifier": true
+    "porteur": "Ville de Montfermeil (France)"
   },
   {
     "nom": "Poitiers",
@@ -6273,9 +6269,9 @@
     "auteur": "Delta-9, révisé par ARK",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Switzerland",
-    "forme": "iberique",
     "porteur": "Commune du canton de Vaud",
-    "aVerifier": true
+    "atelier": "Coupé : au premier d'argent à la croix de Malte de gueules, au second de gueules à la croix de Malte d'argent",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Vulliens",
@@ -6619,7 +6615,8 @@
     "licurl": "https://commons.wikimedia.org/wiki/File%3ACHE_Poschiavo_COA.svg",
     "forme": "iberique",
     "porteur": "Commune du canton des Grisons",
-    "aVerifier": true
+    "atelier": "De gueules à deux clefs d'argent passées en sautoir",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : la chaîne qui relie les clés n'est pas dessinée."
   },
   {
     "nom": "Moutier",
@@ -6952,7 +6949,7 @@
   },
   {
     "nom": "Andermatt",
-    "blason": "D'or à un ours passant de sable, vilené et lampassé de gueules, senestré d'une croisette d'argent",
+    "blason": "D'or à un ours passant de sable, vilené et lampassé de gueules, senestré d'une croisette de sable",
     "file": "Andermatt-coat of arms.svg",
     "cat": "Suisse",
     "blasonSrc": {
@@ -6964,7 +6961,9 @@
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Switzerland",
     "forme": "iberique",
     "porteur": "Commune du canton d'Uri",
-    "aVerifier": true
+    "atelier": "D'or à l'ours passant de sable, accompagné d'une croisette de sable au canton senestre du chef",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : la langue et les griffes de gueules ne sont pas dessinées.",
+    "atelierAjust": "sz=110&an=30"
   },
   {
     "nom": "Flüelen",
@@ -7308,7 +7307,9 @@
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-COA-Switzerland",
     "forme": "iberique",
     "porteur": "Commune du canton de Zoug",
-    "aVerifier": true
+    "atelier": "D'argent à trois sapins de sinople rangés en fasce, accompagnés d'un mont à trois coupeaux de sinople en pointe",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : les sapins sont posés au-dessus du mont, et non dessus.",
+    "atelierAjust": "sz=170&dy=-8&sz2=160&dy2=18"
   },
   {
     "nom": "Bossonnens",
@@ -7641,8 +7642,7 @@
     "auteur": "ByacC",
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "porteur": "Province ou fief de l'ancienne France",
-    "aVerifier": true
+    "porteur": "Province ou fief de l'ancienne France"
   },
   {
     "nom": "Comté de Champagne",
@@ -7966,7 +7966,8 @@
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
     "porteur": "Province ou fief de l'ancienne France",
-    "aVerifier": true
+    "atelier": "Parti : au premier d'azur semé de fleurs de lys d'or, au second d'or à quatre pals de gueules",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Provence",
@@ -8291,7 +8292,9 @@
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
     "porteur": "Région française",
-    "aVerifier": true
+    "atelier": "Parti : au premier d'argent à trois pals ondés d'azur, au second d'argent au lion de gueules",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : l'écu est dessiné parti, alors que l'image n'a pas de trait de partition.",
+    "atelierAjust": "sz=45&dx=18&sz2=0"
   },
   {
     "nom": "Guadeloupe",
@@ -8611,7 +8614,8 @@
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
     "porteur": "Territoire du Saint-Empire",
-    "aVerifier": true
+    "atelier": "D'or à la fasce échiquetée d'argent et de gueules",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : la fasce est échiquetée de deux tires, comme sur l'image (le texte en dit trois)."
   },
   {
     "nom": "Comté de Sarrebruck",
@@ -8934,7 +8938,8 @@
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Germany",
     "porteur": "Territoire du Saint-Empire",
-    "aVerifier": true
+    "atelier": "Parti d'or et d'azur à deux fleurs de lys de l'un en l'autre",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Comté de Clermont-en-Beauvaisis",
@@ -9255,7 +9260,8 @@
     "auteur": "Goran tek-en et DIREKTOR",
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "atelier": "D'azur à trois rencontres de léopard d'or",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : les têtes de léopard sont dessinées sans couronne ni langue de gueules."
   },
   {
     "nom": "Ordre du Temple",
@@ -9588,7 +9594,8 @@
     "auteur": "Ahti Hammar, 1962",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Finland",
-    "aVerifier": true
+    "atelier": "D'azur au cerf passant d'or",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : la couronne posée sur l'écu n'est pas reprise."
   },
   {
     "nom": "Irlande du Nord",
@@ -9914,8 +9921,7 @@
     "auteur": "spax89",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-self",
-    "porteur": "Ville de Lourdes (France)",
-    "aVerifier": true
+    "porteur": "Ville de Lourdes (France)"
   },
   {
     "nom": "Albi",
@@ -10235,7 +10241,8 @@
     "lic": "CC BY 3.0",
     "licurl": "https://creativecommons.org/licenses/by/3.0",
     "porteur": "Ville de Saint-Omer (France)",
-    "aVerifier": true
+    "atelier": "De gueules à la croix de Lorraine d'argent",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Amboise",
@@ -10557,8 +10564,7 @@
     "auteur": "Manassas",
     "lic": "CC BY-SA 3.0",
     "licurl": "http://creativecommons.org/licenses/by-sa/3.0",
-    "porteur": "Ville de Carcassonne (France)",
-    "aVerifier": true
+    "porteur": "Ville de Carcassonne (France)"
   },
   {
     "nom": "Narbonne",
@@ -10881,7 +10887,8 @@
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-AustrianGov",
     "porteur": "Ville de Graz (Autriche)",
-    "aVerifier": true
+    "atelier": "De sinople à la panthère d'argent, armée, lampassée et incensée de gueules, couronnée d'or",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : les griffes sont de gueules, comme le feu (le texte les dit d'or)."
   },
   {
     "nom": "Linz",
@@ -11204,7 +11211,9 @@
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
     "porteur": "Ville de Riom (France)",
-    "aVerifier": true
+    "atelier": "D'azur à la lettre R d'or surmontée de deux fleurs de lys d'or",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier",
+    "atelierAjust": "sz=60&dy=20"
   },
   {
     "nom": "Mende",
@@ -11525,8 +11534,7 @@
     "auteur": "Land Sachsen-Anhalt",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Germany",
-    "porteur": "Land d'Allemagne",
-    "aVerifier": true
+    "porteur": "Land d'Allemagne"
   },
   {
     "nom": "Zélande",
@@ -11846,7 +11854,8 @@
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
     "porteur": "Territoire du Saint-Empire",
-    "aVerifier": true
+    "atelier": "Écartelé : aux 1 et 4 de sable au lion d'or couronné de gueules ; aux 2 et 3 fuselé en bande d'azur et d'argent",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Comté de Gueldre",
@@ -12168,7 +12177,9 @@
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
     "porteur": "Territoire du Saint-Empire",
-    "aVerifier": true
+    "atelier": "D'or à l'aigle au vol déployé de sable becquée et membrée de gueules, au croissant d'argent brochant sur le tout",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : le croissant est posé sur l'aigle, sans la croix qui le surmonte.",
+    "atelierAjust": "sz2=35&dy2=-15"
   },
   {
     "nom": "Marquisat de Ceva",
@@ -12481,8 +12492,7 @@
     "porteur": "Seigneurie de l'ancien duché de Luxembourg",
     "auteur": "Caranorn",
     "lic": "CC BY-SA 4.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
     "nom": "Seigneurie d'Ethe",
@@ -12786,7 +12796,8 @@
     "auteur": "Caranorn",
     "lic": "CC BY-SA 4.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "atelier": "D'argent à l'aigle au vol déployé de gueules",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Seigneurie de Daverdisse",
@@ -13126,8 +13137,7 @@
     "auteur": "Taktaal",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-COA-Switzerland",
-    "porteur": "Commune du canton de Schwytz",
-    "aVerifier": true
+    "porteur": "Commune du canton de Schwytz"
   },
   {
     "nom": "Ingenbohl",
@@ -13472,8 +13482,7 @@
     "auteur": "SpinnerLaserzthe2nd",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Switzerland",
-    "porteur": "Commune du canton des Grisons",
-    "aVerifier": true
+    "porteur": "Commune du canton des Grisons"
   },
   {
     "nom": "Klingnau",
@@ -13817,8 +13826,7 @@
     "auteur": "Abaddon1337, révisé par ARK",
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Switzerland",
-    "porteur": "Commune du canton de Vaud",
-    "aVerifier": true
+    "porteur": "Commune du canton de Vaud"
   },
   {
     "nom": "Lully",
@@ -14165,7 +14173,8 @@
     "lic": "domaine public",
     "licurl": "https://commons.wikimedia.org/wiki/Template:PD-Coa-Switzerland",
     "porteur": "Commune du canton de Genève",
-    "aVerifier": true
+    "atelier": "D'argent à l'arbre de sinople",
+    "atelierNote": "Ébauche à ajuster dans l'Atelier : un arbre de sinople à la place du chêne au naturel (fût brun, racines)."
   },
   {
     "nom": "Chêne-Bourg",
@@ -14512,7 +14521,7 @@
     "auteur": "Jpgibert",
     "lic": "CC BY 4.0",
     "licurl": "https://creativecommons.org/licenses/by/4.0",
-    "aVerifier": true
+    "atelierAjust": "q2.sz2=70&q3.sz2=70"
   },
   {
     "nom": "Famille de La Balme",
@@ -14820,8 +14829,7 @@
     },
     "auteur": "Comte De Falkenstein",
     "lic": "CC BY-SA 4.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
     "nom": "Famille de Wolbock",
@@ -15131,7 +15139,8 @@
     "auteur": "Spedona",
     "lic": "CC BY-SA 3.0",
     "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "atelier": "D'argent à trois aigles au vol déployé de gueules, becquées et membrées d'azur",
+    "atelierNote": "Le même blasonnement, dans les mots de l'Atelier"
   },
   {
     "nom": "Famille Durant de La Pastellière",
@@ -15440,8 +15449,7 @@
     },
     "auteur": "Gretaz",
     "lic": "CC BY-SA 3.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
     "nom": "Famille de Goué",
@@ -15751,8 +15759,7 @@
     },
     "auteur": "Pmsef",
     "lic": "CC BY-SA 4.0",
-    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "aVerifier": true
+    "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
     "nom": "Famille Guerrier de Dumast",
