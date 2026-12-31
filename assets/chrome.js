@@ -7,9 +7,6 @@
      <script src="assets/chrome.js"></script>
    data-page est l'identifiant de la page dans PAGES ; l'en-tête garde ce qui lui est propre
    (la recherche, pour l'encyclopédie). Le pied de page reçoit le sceau en tête, ses textes restent à la page. */
-/* L'ancienne adresse (GitHub Pages, i-envy-hades.github.io/armorial/) renvoie vers le site actuel, en gardant la page, la recherche et l'ancre.
-   Le dépôt est servi aux deux endroits : cette ligne ne fait rien sur le site actuel. */
-if (location.hostname === "i-envy-hades.github.io") location.replace("https://armorial.web.app" + location.pathname.replace(/^\/armorial(\/|$)/, "/") + location.search + location.hash);
 /* Le jeu est devenu la page d'accueil (index.html) et l'encyclopédie est passée à encyclopedie.html : un ancien lien vers un chapitre
    (« index.html#emaux ») arrive sur le jeu, qui le renvoie au bon endroit (le jeu, lui, n'emploie que « #n=3 »). */
 const ANCIEN_LIEN = /^\/(index\.html)?$/.test(location.pathname.replace(/^\/armorial/, "")) && location.hash && !/^#(n=\d+|jeu|contenu|archives)$/.test(location.hash);
