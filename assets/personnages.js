@@ -1,6 +1,5 @@
-const FP = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 const PAGE = "https://commons.wikimedia.org/wiki/File:";
-function src(file){ return FP + encodeURIComponent(file) + "?width=440"; }
+function src(file){ return commonsImg(file, 440); }
 function page(file){ return PAGE + encodeURIComponent(file); }
 
 /* les personnages sont rangés par ce que leurs armes enseignent ; chaque groupe a sa phrase (tirée des fiches) */

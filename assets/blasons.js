@@ -1,6 +1,5 @@
-const FP = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 const PAGE = "https://commons.wikimedia.org/wiki/File:";
-function src(file){ return FP + encodeURIComponent(file) + "?width=320"; }
+function src(file){ return commonsImg(file, 320); }
 function page(file){ return PAGE + encodeURIComponent(file); }
 
 let ARMS, LECTURES = new Map(), LISIBLES = new Set();     // ce que le lecteur de l'Atelier fait de chaque blasonnement (assets/lecture.js), et les armes qu'il relit

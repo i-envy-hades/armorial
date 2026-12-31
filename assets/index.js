@@ -12,7 +12,7 @@ let DATA;
 
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const commonsSrc  = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=300";
+const commonsSrc  = f => commonsImg(f, 300);
 const commonsPage = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f);
 /* en anglais : le nom anglais, et le nom français dessous ; en français, l'inverse. Les titres, termes et noms gardent leur valeur française (adresses, dessin) */
 const figNom = x => (LANGUE === "en" ? x.nomEn || x.nom : x.nom);
@@ -178,7 +178,7 @@ Object.assign(MINIA, {
 const miniaHtml = id => {
   const m = MINIA[id]; if(!m) return "";
   const page = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(m.file.replace(/ /g, "_"));
-  const src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(m.file) + "?width=520";
+  const src = commonsImg(m.file, 520);
   return `<figure class="minia"><img src="${src}" alt="${escHtml(Tr(m.legende, m.legendeEn))}" loading="lazy" decoding="async">
           <figcaption>${escHtml(Tr(m.legende, m.legendeEn))}<a href="${page}" target="_blank" rel="noopener">${escHtml(Tr(m.auteur, AUTEUR_EN[m.auteur] || m.auteur))} · ${PD}</a></figcaption></figure>`;
 };

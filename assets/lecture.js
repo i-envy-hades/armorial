@@ -1132,7 +1132,14 @@ function lireSimple(texte) {
 /* « D'argent au château de gueules, à la champagne de gueules à la clef d'or » : de même, une bande en pointe (h1 = « pa »).
    « D'azur à la bande d'argent, au chef d'azur à trois fleurs de lis d'or » : ce chef porte ce qu'une pièce seule ne porte pas (une croix, un fascé, sous d'autres armes qui ont déjà leur pièce).
    Quand la lecture simple échoue, on le relit comme des armes entières dans une bande de la hauteur d'un chef : un coupé (h1 = « ch »). Une lecture qui réussit déjà ne change jamais. */
+/* « à la bordure de sable besantée d'or » : chargée de besants, huit d'usage quand le texte n'en dit pas le nombre */
+const BESANTEE = /(\bbordure\s+(?:de\s+|d')[^\s,;]+)\s*,?\s+besant[ée]e\s+(?:aussi\s+)?(d'|de\s+)/iu;
 function lire(texte) {
+  if (BESANTEE.test(texte)) {
+    const rb = lire(String(texte).replace(BESANTEE, "$1 chargée de huit besants $2"));
+    if (rb.ok) { rb.exact = false; rb.notes = [...(rb.notes || []), Tr("« Besantée » : l'Atelier pose huit besants sur la bordure, le nombre d'usage.", "“Bezanty”: the Atelier puts eight bezants on the bordure, the usual number.")]; }
+    return rb;
+  }
   const r = lireSimple(texte);
   if (r.ok || r.vide) return r;
   /* « ; sur le tout … » ou « ; le tout brisé … » : ce qui suit concerne tout l'écu, et reste à la fin */

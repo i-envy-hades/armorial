@@ -21,6 +21,52 @@ const JUMELLE_FR = Object.fromEntries(Object.entries(JUMELLES).map(([fr, en]) =>
 const PAGE_ICI = location.pathname.split("/").pop() || "index.html";
 const LANGUE = document.documentElement.lang === "en" ? "en" : "fr";
 const Tr = (fr, en) => (LANGUE === "en" ? en : fr);
+
+/* Les images empruntées à Wikimedia Commons sont copiées dans img/c/ (tools/images.py les télécharge, check_data vérifie
+   qu'aucune ne manque) : le site ne dépend plus de Commons pour s'afficher, et un mur de mille écus ne se heurte plus à
+   son limiteur de débit. Le nom local se calcule du nom Commons (lisible, puis une empreinte FNV-1a qui évite toute
+   collision, accents et casse compris) ; si la copie manque malgré tout, l'image se rabat sur Commons. */
+const nomImage = f => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < f.length; i++) { h ^= f.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const lisible = f.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\.[a-z0-9]+$/, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+  return (lisible ? lisible + "-" : "") + h.toString(16).padStart(8, "0") + ".webp";
+};
+/* les visites : un nombre par page et par jour (visites/{AAAA-MM-JJ}, champ p_<page>), et un par partie finie (fin_<jeu>, assets/jour.js).
+   Rien qui identifie le visiteur : ni cookie, ni identifiant, rien de gardé dans le navigateur ; seulement « + 1 » sur un compteur.
+   Rien n'est compté si le navigateur demande de ne pas l'être (Global Privacy Control, Do Not Track), ni en local, ni sans base en ligne.
+   Les règles de la base n'acceptent que cela (tools/firebase/firestore.rules) ; le curateur lit les totaux dans tools/visites.html. */
+const CONFIG_EN_LIGNE = (() => { let p = null; return () => (p ||= fetch("data/compte.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}))); })();
+function compteVisite(cle) {
+  try {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === "1" || !/^https:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname) || navigator.webdriver) return;
+    CONFIG_EN_LIGNE().then(c => {
+      if (!c.projet || !c.cle) return;
+      const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).formatToParts(new Date()), v = t => p.find(x => x.type === t).value;
+      const jour = `${v("year")}-${v("month")}-${v("day")}`, racine = `projects/${c.projet}/databases/(default)/documents`;
+      fetch(`https://firestore.googleapis.com/v1/${racine}:commit?key=${encodeURIComponent(c.cle)}`, {
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ writes: [{ update: { name: `${racine}/visites/${jour}`, fields: {} }, updateMask: { fieldPaths: [] },
+          updateTransforms: [{ fieldPath: String(cle).toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 40), increment: { integerValue: "1" } }] }] })
+      }).catch(() => {});
+    });
+  } catch (e) { /* un compteur ne doit jamais gêner la page */ }
+}
+addEventListener("load", () => compteVisite("p_" + (PAGE_ICI.replace(/\.html$/, "") || "index")), { once: true });
+const REPLI_IMAGES = new Map();
+function commonsImg(f, w) {
+  f = String(f).replace(/_/g, " ");
+  const local = "img/c/" + nomImage(f);
+  REPLI_IMAGES.set(local, "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + (w || 420));
+  return local;
+}
+addEventListener("error", e => {
+  const t = e.target;
+  if (!t || t.tagName !== "IMG" || t.dataset.repli) return;
+  const c = REPLI_IMAGES.get(t.getAttribute("src"));
+  if (c) { t.dataset.repli = "1"; t.src = c; }
+}, true);
 const CLE_LANGUE = "armorial.langue";
 const langueChoisie = () => { try { return localStorage.getItem(CLE_LANGUE); } catch (e) { return null; } };
 const choisitLangue = l => { try { localStorage.setItem(CLE_LANGUE, l); } catch (e) { /* sans mémoire : la langue de la page suffit */ } };

@@ -128,19 +128,18 @@
 <dialog class="jx-dlg" id="dlg-aide" aria-labelledby="dlg-aide-t">
   <button type="button" class="jx-x" data-fermer aria-label="Close">×</button>
   <h2 id="dlg-aide-t">How to play</h2>
-  <p>A shield is hidden: <b>work out whose arms these are</b>. Type the name of a state, a province, a noble house or a person, and pick it from the list.</p>
-  <p>No idea? <b>Ask for a clue</b>: a tincture (gules), a division (quarterly), an ordinary (cross), a charge (lion). The page says whether it's on the mystery shield, <b>at no cost in guesses</b>; only the arms you name count as guesses. But each clue takes off some points.</p>
-  <p>Three levels, one shield each: <b>Squire</b> (simple, well-known arms, eight guesses), <b>Knight</b> (six guesses), <b>Lord</b> (the hardest, five guesses, no category shown).</p>
-  <p><b>Points</b>: a shield found at the first guess is worth 100 points; each extra guess takes off 15, each clue 3, and a win always earns at least 10. The result is multiplied by 1.5 at Knight level and by 2 at Lord level. A loss earns nothing. Your points earn you a title: <b>pursuivant</b>, <b>herald</b>, <b>marshal of arms</b>, then <b>king of arms</b>. The weekly leaderboard starts again every Monday, and the week's winner goes on the roll of honour. With an account, found a <b>house</b> or join one with its code: a small leaderboard among friends.</p>
-  <p>Each answer shows its arms and compares them with the mystery shield, box by box:</p>
-  <ul class="jx-legende">
-    <li><span class="t ok">✓</span> identical</li>
-    <li><span class="t mid">≈</span> close: a tincture or a charge in common, or of the same family</li>
-    <li><span class="t no">✗</span> different</li>
-  </ul>
-  <p>The mystery shield is revealed little by little: first just its outline, then its divisions, its ordinaries, and its charges on the third guess. The <b>tinctures</b> (the colours of heraldry) you find light up on it; the others stay grey.</p>
-  <p>Really stuck? “Give up”, below the input, reveals the shield: the game then counts as a loss.</p>
-  <p class="jx-dlg-pied">New shields every day at midnight (Paris time), the same for everyone. Earlier ones can be replayed, unranked, under “Past shields”. Stuck? That's what <a href="en-encyclopedia.html">the encyclopedia</a> is for.</p>
+  <ol class="jx-etapes">
+    <li><b>Work out whose arms these are</b>: type a state, a province, a noble house or a person, and pick it from the list.</li>
+    <li>Each answer is compared with the mystery shield, box by box: <span class="t ok">✓</span> identical, <span class="t mid">≈</span> close, <span class="t no">✗</span> different. The shield is revealed little by little.</li>
+    <li>No idea? <b>Ask for a clue</b> (a tincture, an ordinary, a charge): it costs no guess, only a few points.</li>
+  </ol>
+  <p>Three levels, one shield each: <b>Squire</b> (8 guesses), <b>Knight</b> (6), <b>Lord</b> (5). New shields every day at midnight, Paris time, the same for everyone.</p>
+  <details class="jx-plus">
+    <summary>The rules in full</summary>
+    <p><b>Points</b>: a shield found at the first guess is worth 100 points; each extra guess takes off 15, each clue 3, and a win always earns at least 10. The result is multiplied by 1.5 at Knight level and by 2 at Lord level. A loss earns nothing. Your points earn you a title: <b>pursuivant</b>, <b>herald</b>, <b>marshal of arms</b>, then <b>king of arms</b>. The weekly leaderboard starts again every Monday, and the week's winner goes on the roll of honour. With an account, found a <b>house</b> or join one with its code: a small leaderboard among friends.</p>
+    <p><b>Close</b> means a tincture or a charge in common, or of the same family. The mystery shield shows just its outline at first, then its divisions, its ordinaries, and its charges on the third guess. The <b>tinctures</b> (the colours of heraldry) you find light up on it; the others stay grey. At Lord level, the shield's category isn't shown.</p>
+    <p>Really stuck? “Give up”, below the input, reveals the shield: the game then counts as a loss. Earlier shields can be replayed, unranked, under “Past shields”. And <a href="en-encyclopedia.html">the encyclopedia</a> is there to help.</p>
+  </details>
   <button type="button" class="jx-go" data-fermer>Let's go!</button>
 </dialog>
 
@@ -170,7 +169,7 @@
 
 <footer class="jx-pied">
   <p><b>The Armorial</b> — the daily game and <a href="en-encyclopedia.html">the encyclopedia of heraldry</a>. In French, this game is called <i lang="fr">L'Écu du jour</i>. The mystery arms and the answers are drawn by the <a href="en-atelier.html">Atelier</a> engine, from the blazons of the cards in Real arms and People; the actual image shown at the end comes from Wikimedia Commons, credited below the answer. English names and notes on the arms are translated from the French pages.</p>
-  <p>By default nothing is sent anywhere: your guesses, scores and profile stay in this browser. The feedback form only sends what you write in it. If you create an online account (optional, with Google or an e-mail), your e-mail, username, arms, scores and library are kept by Firebase (Google); your e-mail is only used to write to you if you tick the news box, and you can delete everything from your profile. Page layout under a <b>CC BY-SA 4.0</b> licence.</p>
+  <p>Your guesses, scores and profile stay in this browser. The site only counts its visits, with nothing that identifies you (no cookie, no identifier: “one more visit to this page today”), and not at all if your browser asks not to be tracked. The feedback form only sends what you write in it. If you create an online account (optional, with Google or an e-mail), your e-mail, username, arms, scores and library are kept by Firebase (Google); your e-mail is only used to write to you if you tick the news box, and you can delete everything from your profile. Page layout under a <b>CC BY-SA 4.0</b> licence.</p>
 </footer>
 
 <div id="gdefs"></div>

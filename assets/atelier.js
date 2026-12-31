@@ -276,6 +276,27 @@ function marker() {
     : !S.q ? [[0, 0, 1]] : quarterArms(S).map((ai, qi) => ai === CUR ? qOrigin(quarterGeom().q[qi]) : null).filter(Boolean);
   return spots.map(([ox, oy, k]) => circle(ox + p[0] * k, oy + p[1] * k, Math.max(8, 82 * p[2] * k))).join("");
 }
+/* sur téléphone, l'aperçu est en haut de la page, loin des commandes : quand il sort de l'écran, une vignette de l'écu
+   reste en bas à droite (un toucher y ramène), pour voir ce que change chaque réglage */
+const MINI = (() => {
+  const b = document.createElement("button");
+  b.type = "button"; b.id = "mini-ecu"; b.hidden = true;
+  b.setAttribute("aria-label", Tr("Revenir à l'écu", "Back to the shield"));
+  b.innerHTML = `<svg viewBox="0 0 200 252" aria-hidden="true"></svg>`;
+  document.body.appendChild(b);
+  b.addEventListener("click", () => document.querySelector(".preview").scrollIntoView({ behavior: "smooth", block: "start" }));
+  const etroit = matchMedia("(max-width:860px)");
+  let horsVue = false;
+  const montre = () => { b.hidden = !(etroit.matches && horsVue); };
+  new IntersectionObserver(([e]) => { horsVue = !e.isIntersecting; montre(); }, { threshold: 0 }).observe(document.getElementById("shield"));
+  etroit.addEventListener("change", montre);
+  return b.firstElementChild;
+})();
+function majMini(sh) {
+  MINI.setAttribute("viewBox", sh.getAttribute("viewBox"));
+  MINI.innerHTML = sh.innerHTML.replace(/\sid="([^"]+)"/g, ' id="mini-$1"').replace(/url\(#([^)]+)\)/g, (m, id) => sh.querySelector(`[id="${id}"]`) ? `url(#mini-${id})` : m).replace(/href="#([^"]+)"/g, (m, id) => sh.querySelector(`[id="${id}"]`) ? `href="#mini-${id}"` : m);
+}
+
 async function render() {
   const tok = render.n = (render.n || 0) + 1;
   S = normalizeAll(S);
@@ -288,6 +309,7 @@ async function render() {
   sh.setAttribute("viewBox", c.vb.join(" "));
   sh.classList.toggle("orn", c.vb !== PLAIN_VB);
   sh.innerHTML = c.svg + marker();
+  majMini(sh);
   const b = blazonLu(S);
   $("#blz").textContent = b;
   sh.setAttribute("aria-label", b);
@@ -573,7 +595,7 @@ function afficheOrigine() {
       ? `<p class="or-etat ok">${Tr("Ce sont les armes de la carte, telles qu'elle les blasonne.", "These are the arms on the card, as it blazons them.")}${ornText(S) || S.sh ? Tr(" La forme de l'écu et les ornements sont de votre main : le blasonnement ne les dit pas.", " The shape of the shield and the ornaments are your own: the blazon doesn't state them.") : ""}</p>`
       : `<p class="or-etat mod">${Tr("Vous les avez modifiées : ce ne sont plus les armes de la carte.", "You have changed them: these are no longer the arms on the card.")} <button type="button" class="lnk" id="b-origine">${Tr("Revenir aux armes de la carte", "Back to the arms on the card")}</button></p>`;
   const lic = a.lic ? (a.licurl ? `<a href="${esc(a.licurl)}" target="_blank" rel="noopener">${esc(a.lic)}</a>` : esc(a.lic)) : Tr("licence libre", "free licence");
-  const h = `<img class="or-img" src="${COMMONS_W}Special:FilePath/${fichier}?width=200" alt="${Tr(`Armoiries — ${esc(a.nom)} : l'image de la carte`, `Arms — ${esc(nomCarte(a))}: the card's image`)}" loading="lazy"${styleFiltre(a)}>
+  const h = `<img class="or-img" src="${esc(commonsImg(a.file, 200))}" alt="${Tr(`Armoiries — ${esc(a.nom)} : l'image de la carte`, `Arms — ${esc(nomCarte(a))}: the card's image`)}" loading="lazy"${styleFiltre(a)}>
     <div class="or-txt">
       <p class="or-k">${Tr("Parti d'un blason réel", "Started from real arms")} · ${G.titre}</p>
       <p class="or-nom"><a href="${G.page}#${c.slug}">${esc(nomCarte(a))}</a></p>

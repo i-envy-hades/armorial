@@ -1,5 +1,4 @@
 "use strict";
-const FP = "https://commons.wikimedia.org/wiki/Special:FilePath/";
 const CPAGE = "https://commons.wikimedia.org/wiki/File:";
 const WIKI = "https://fr.wikipedia.org/wiki/";
 /* contour de l'écu du Projet:Blasons (600 × 660), le même que les fichiers Commons repris ici :
@@ -63,7 +62,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 /* texte affiché : échappé, et « Iᵉʳ », « XIIIᵉ » en vrais exposants (les lettres modificatrices manquent aux polices) */
 const txt = s => esc(s).replace(/ᵉʳ/g, "<sup>er</sup>").replace(/ʳᵉ/g, "<sup>re</sup>").replace(/ᵉ/g, "<sup>e</sup>");
 const wikiUrl = t => WIKI + encodeURIComponent(t.replace(/ /g, "_"));
-const commonsImg = (f, w) => FP + encodeURIComponent(f) + "?width=" + w;
 const commonsPage = f => CPAGE + encodeURIComponent(f.replace(/ /g, "_"));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 

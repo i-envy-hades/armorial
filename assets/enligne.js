@@ -403,6 +403,8 @@
     const l = await meilleursPar(`s_${w}`, 3);
     return l.filter(x => x.points === l[0].points);
   }, 3600000);
+  /* les visites comptées par jour (assets/chrome.js, compteVisite) : pour le curateur seul (tools/visites.html) */
+  API.visites = { liste: async () => (await liste("visites")).sort((a, b) => (a.id < b.id ? 1 : -1)) };
   /* les messages du formulaire de retour : pour le curateur seul (tools/retours.html) ; les règles refusent tout autre compte */
   API.retours = {
     liste: async () => (await liste("retours")).sort((a, b) => (a.cree < b.cree ? 1 : -1)),

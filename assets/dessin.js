@@ -19,6 +19,8 @@ const ornTextLu = St => (enAnglais() ? ornTextEn(St) : ornText(St));
 
 /* une case du parti (drawParti) : MAP resserre le champ et la pièce à la taille de la case ; les figures se repositionnent (px, py, décalage) et se réduisent de pk sans se déformer ; HSIDE : 0 dextre, 1 senestre */
 let MAP = null, HSIDE = 0;
+/* le quartier d'un écartelé en cours de dessin (drawShield) : ses armes s'y dessinent comme un écu entier, réduit ensuite (ox, oy, s) */
+let QCELL = null;
 /* le champ couvre toute la case ; la pièce et les figures se calent sur ce qu'on en voit (vpx, vpy, shx, shy) */
 const sq = (s, vis) => (!MAP || !s ? s : vis
   ? `<g transform="translate(${100 * (1 - MAP.vpx) + MAP.shx},${126 * (1 - MAP.vpy) + MAP.shy}) scale(${MAP.vpx},${MAP.vpy})">${s}</g>`
@@ -74,6 +76,53 @@ function rcPts(s) {
   });
   return out;
 }
+/* des meubles sur la bordure (« à la bordure de sable chargée de huit besants d'or ») : régulièrement espacés le long du contour de l'écu,
+   au milieu de la bande (6,5 unités au-dedans du bord), le premier au milieu du chef, si bien que la figure reste symétrique ; dans une case
+   (moitié, quartier), la bordure suit la case : les meubles se posent alors le long de son rectangle */
+function bordurePts(n) {
+  if (!n) return [];
+  const g = $("#measure g"), pa = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  pa.setAttribute("d", SHIELD_D); g.appendChild(pa);
+  const T = pa.getTotalLength(), N = 480, contour = Array.from({ length: N }, (_, i) => { const q = pa.getPointAtLength(i * T / N); return [q.x, q.y]; });
+  /* le bord de la case : son rectangle, ramené sur le contour de l'écu là où il en sort ; sur l'écu entier, le contour lui-même */
+  let bord = contour, c = [100, 126];
+  const R = MAP && MAP.rect ? MAP.rect : QCELL ? QCELL.rect : null;
+  if (R) {
+    const [x, y, w, h] = R, per = 2 * (w + h), dedans = (X, Y) => pa.isPointInFill(new DOMPoint(X, Y));
+    c = QCELL ? [QCELL.cx, QCELL.cy] : [MAP.gx ?? x + w / 2, MAP.gy ?? y + h / 2];
+    bord = Array.from({ length: N }, (_, i) => {
+      let l = i * per / N, X, Y;
+      if (l < w) [X, Y] = [x + l, y]; else if ((l -= w) < h) [X, Y] = [x + w, y + l]; else if ((l -= h) < w) [X, Y] = [x + w - l, y + h]; else [X, Y] = [x, y + h - (l - w)];
+      if (dedans(X, Y)) return [X, Y];
+      let m = contour[0], dm = Infinity;
+      for (const q of contour) { const dd = (q[0] - X) ** 2 + (q[1] - Y) ** 2; if (dd < dm) { dm = dd; m = q; } }
+      return m;
+    });
+  }
+  g.removeChild(pa);
+  const L = [0];
+  for (let i = 1; i <= bord.length; i++) L.push(L[i - 1] + Math.hypot(bord[i % bord.length][0] - bord[i - 1][0], bord[i % bord.length][1] - bord[i - 1][1]));
+  const total = L[L.length - 1], at = l => {
+    l = ((l % total) + total) % total;
+    let i = 1; while (L[i] < l) i++;
+    const a = bord[i - 1], b = bord[i % bord.length], f = (l - L[i - 1]) / ((L[i] - L[i - 1]) || 1);
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  };
+  let l0 = 0, best = Infinity;                                       // le premier meuble au milieu du haut de la case
+  bord.forEach((q, i) => { const e = Math.abs(q[0] - c[0]) + (q[1] > c[1] ? 1e4 : 0) + q[1] * .01; if (e < best) { best = e; l0 = L[i]; } });
+  const lb = QCELL ? .5 : 1;                                           // dans un quartier d'écartelé, la bande est deux fois plus étroite (bandeDeCase)
+  const sc = Math.min(.1 * lb, total / n / 140 * .62), pts = [];
+  for (let k = 0; k < n; k++) {
+    const l = l0 + k * total / n, a = at(l - 2), b = at(l + 2), p = at(l), tx = b[0] - a[0], ty = b[1] - a[1], nn = Math.hypot(tx, ty) || 1;
+    let nx = -ty / nn, ny = tx / nn;
+    if (nx * (c[0] - p[0]) + ny * (c[1] - p[1]) < 0) { nx = -nx; ny = -ny; }
+    let X = p[0] + nx * 6.5 * lb, Y = p[1] + ny * 6.5 * lb;
+    if (MAP) [X, Y] = [100 + (X - MAP.cx - MAP.shx) / MAP.vpx, 126 + (Y - MAP.cy - MAP.shy) / MAP.fpy];
+    else if (QCELL) [X, Y] = [(X - QCELL.ox) / QCELL.s, (Y - QCELL.oy) / QCELL.s];
+    pts.push([X, Y, MAP ? sc / MAP.pk : QCELL ? sc / QCELL.s : sc, 0]);
+  }
+  return pts;
+}
 function ptsFor(s, m) {
   if (s.nb === "seme") return semePts(+s.sz / 100);
   let pts;
@@ -100,6 +149,7 @@ function ptsFor(s, m) {
         .map(([x, y, sc, r]) => [100 + (x + nx * LIGNE_D * (long ? 1 : 1.3) - 100 - MAP.shx) / MAP.vpx, 126 + (y + ny * LIGNE_D * (long ? 1 : 1.3) - 126 - MAP.shy) / MAP.fpy, sc * (long ? 1.25 : .85) / MAP.pk, r]);
     }
   }
+  else if (ctxOf(s) === "sur-bordure") pts = bordurePts(+s.nb);
   else pts = (LAYOUT[ctxOf(s)] || {})[s.nb] || [];
   if (s.fqs && s.pos === "sur") pts = pts.map(([x, ...r]) => [200 - x, ...r]);
   /* une bête allongée sur une bande (barre) la suit : sa tête vers le haut de la pièce (Berne) */
@@ -712,6 +762,13 @@ function croixEcartele(St, cy) {
     : `M${100 - n},0V252H${100 + n}V0ZM0,${cy - n}V${cy + n}H200V${cy - n}Z`;
   return (St.xb ? `<path d="${forme(w + b, e + b)}" fill="${tinctPaint(St.xb)}"/>` : "") + `<path d="${forme(w, e)}" fill="${tinctPaint(St.xc)}" stroke="#1a1712" stroke-width=".6" stroke-opacity=".6"/>`;
 }
+/* des meubles sur la bordure d'un quartier : la bande se dessine après les armes du quartier (bandeDeCase) et les couvrirait ;
+   on reprend donc ces meubles par-dessus, à la même place */
+function surBordure(a, corps, id, ox, oy, s) {
+  if (a.p !== "bordure" || a.pos !== "sur" || !a.m) return "";
+  const m = corps.match(new RegExp(`<g transform="[^"]*"><use href="#${id}"/></g>`, "g"));
+  return m ? `<g transform="translate(${ox.toFixed(1)},${oy.toFixed(1)}) scale(${s})">${m.join("")}</g>` : "";
+}
 function drawShield(St, u) {
   SHIELD_D = (SHAPES[St.sh] || SHAPES[""]).d;
   const ab = St.ab ? abime(St, u) : "";
@@ -722,14 +779,14 @@ function drawShield(St, u) {
   quarterArms(St).forEach((ai, qi) => {
     const a = armsCell(St, ai), g = G.q[qi];
     let r, under;
-    NOBORD = true;
-    try { r = drawBody(a, `${u}q${qi}`); under = drawBody({ ...a, m: "", br: "" }, `${u}u${qi}`); } finally { NOBORD = false; }
-    const ed = ["rb", "lb", "rt", "lt"][qi], bande = (enBande(a.p) ? bandeDeCase(a.p, tinctPaint(a.tp), g.rect, .5, ed, a.ln) + (a.p === "bordure" && a.cmp ? componsDeCase(a.tpc, g.rect, .5, ed, 22) : "") : "") + (a.br === "bordure" && a.bcm ? componsDeCase(a.bcm, g.rect, .5, ed, 22) : "") + (a.br === "bordure" ? bandeDeCase("bordure", tinctPaint(a.tbr), g.rect, .5, ed, a.lbr) : "");
     const [, , s0] = qOrigin(g), [cx, cy, cs] = qCover(g);
     const kx = St.xc && a.nb !== "seme" ? .78 : 1, s = s0 * kx, ox = g.cx - 100 * s, oy = g.cy - 118 * s;      // sous une croix, les figures se resserrent (sauf un semé, qui remplit son quartier)
+    NOBORD = true; QCELL = { rect: g.rect, cx: g.cx, cy: g.cy, ox, oy, s };
+    try { r = drawBody(a, `${u}q${qi}`); under = drawBody({ ...a, m: "", br: "" }, `${u}u${qi}`); } finally { NOBORD = false; QCELL = null; }
+    const ed = ["rb", "lb", "rt", "lt"][qi], bande = (enBande(a.p) ? bandeDeCase(a.p, tinctPaint(a.tp), g.rect, .5, ed, a.ln) + (a.p === "bordure" && a.cmp ? componsDeCase(a.tpc, g.rect, .5, ed, 22) : "") : "") + (a.br === "bordure" && a.bcm ? componsDeCase(a.bcm, g.rect, .5, ed, 22) : "") + (a.br === "bordure" ? bandeDeCase("bordure", tinctPaint(a.tbr), g.rect, .5, ed, a.lbr) : "");
     defs += r.defs + under.defs + `<clipPath id="qr-${u}${qi}"><rect x="${g.rect[0]}" y="${g.rect[1]}" width="${g.rect[2]}" height="${g.rect[3]}"/></clipPath>`;
     body += `<g clip-path="url(#qr-${u}${qi})"><g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${cs.toFixed(4)})">${under.body}</g>`
-      + `<g transform="translate(${ox.toFixed(1)},${oy.toFixed(1)}) scale(${s})">${r.body}</g>${bande}</g>`;
+      + `<g transform="translate(${ox.toFixed(1)},${oy.toFixed(1)}) scale(${s})">${r.body}</g>${bande}${surBordure(a, r.body, `chg-${u}q${qi}`, ox, oy, s)}</g>`;
   });
   body += `<path d="M100,0V252M0,${G.split}H200" fill="none" stroke="#1a1712" stroke-width=".8" opacity=".55"/>`;
   body += croixEcartele(St, G.split);

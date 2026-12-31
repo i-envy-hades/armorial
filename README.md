@@ -101,6 +101,8 @@ assets/
   ornements/        couronnes, heaumes, lambrequins, colliers, panache (Commons)
   epopee/           images d'ambiance des bandeaux (générées par IA, sans écu réel)
 
+img/c/              les copies des images de Wikimedia Commons (WebP, 480 px, 900 px pour les grandes armes) : tools/images.py
+
 data/
   data.json         tout le contenu de l'encyclopédie
   blasons.json  personnages.json    les images de Commons des deux galeries
@@ -110,6 +112,7 @@ data/
   atelier.json      meubles et ornements de l'Atelier
   capetiens.json    l'arbre des maisons et branches capétiennes
   transmission.json les passages d'armes d'une maison à l'autre (type, effet, raison, sources)
+  secours.json      les cartes de l'Écu du jour par niveau, pour un jour que la base n'a pas (recopiée depuis tools/calendrier.html)
 
 tools/
   check_data.py     vérifie les données, les fichiers cités, les gabarits, l'ordre des scripts et le plan du site (sans dépendance)
@@ -118,6 +121,8 @@ tools/
   prerendu.py       écrit dans encyclopedie.html, blasons.html et personnages.html le texte que leurs scripts construisent, pour les moteurs de recherche (Google Chrome)
   calendrier.html   l'outil du curateur : classe les cartes par difficulté et écrit les jours à venir dans la base (non publié)
   retours.html      l'outil du curateur : lit et efface les messages du formulaire de retour, avec son compte (non publié ; http://localhost:8123/tools/retours.html)
+  visites.html      l'outil du curateur : les visites comptées chaque jour, par page, et les parties finies (non publié)
+  images.py         copie dans img/c/ les images de Commons que citent les données (à relancer après avoir ajouté des cartes)
 
 .github/workflows/  check.yml (à chaque envoi)   commons.yml (chaque lundi)
 ```
@@ -125,6 +130,18 @@ tools/
 Le bandeau de navigation est écrit une seule fois, dans `assets/chrome.js` : pour ajouter une page au menu, on ajoute
 une ligne à la liste `PAGES` de ce fichier, et on pose dans la nouvelle page `<header class="mast" data-page="…"></header>`
 suivi de `<script src="assets/chrome.js"></script>` (voir `atelier.html`).
+
+## Le calendrier du jeu, ses filets, les visites
+
+- **Le calendrier** de L'Écu du jour s'écrit dans la base avec `tools/calendrier.html` (un an d'avance par défaut). Si un jour y manque,
+  ou si la carte prévue a changé de nom depuis (une revue qui renomme), le jeu ne s'arrête plus : il prend sa carte dans `data/secours.json`,
+  dans un ordre fixe, la même pour tous, et les autres jeux du jour tirent leur hasard du seul numéro du jour. Ces jours-là sont prévisibles
+  par qui lit le dépôt : c'est un filet, pas un calendrier. Après une revue qui ajoute ou renomme des cartes, recopier la liste que montre
+  `tools/calendrier.html` (« Liste de secours ») dans `data/secours.json` ; `check_data.py` avertit si elle cite une carte disparue.
+- **Les visites** : chaque page ajoute 1 à son compteur du jour (`visites/{AAAA-MM-JJ}`, champ `p_<page>`), chaque partie finie à `fin_<jeu>`.
+  Ni cookie, ni identifiant, rien de gardé dans le navigateur ; rien n'est compté si le navigateur demande à ne pas être suivi
+  (Global Privacy Control, Do Not Track), ni en local, ni dans les tests. Les règles de la base n'acceptent qu'un « + 1 » sur un compteur ;
+  le curateur lit les totaux dans `tools/visites.html`.
 
 ## Étendre le contenu
 
@@ -271,7 +288,7 @@ que sous licence libre, avec leur auteur, leur licence et un lien vers leur page
 
 ## Licence et crédits
 
-Œuvre originale (textes de synthèse et figures SVG) sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) — voir `LICENSE`.
+Œuvre originale (textes de synthèse et figures SVG) sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), code du site sous licence MIT — voir `LICENSE`.
 Les images de Wikimedia Commons restent la propriété de leurs auteurs, sous leur licence ; chacune est créditée sous elle.
 Les ouvrages cités en bibliographie ne sont pas couverts par cette licence. Les polices (Marcellus, Marcellus SC, EB Garamond) sont sous
 licence OFL, dont le texte est dans `assets/fonts/`.
@@ -380,7 +397,7 @@ Reste de la liste de travail de l'Atelier, dans l'ordre où on la reprendrait :
 
 1. **Trente-six ébauches à reprendre** (octobre 2026) : les 167 cartes se lisent désormais, mais 36 le font par une version simplifiée (`atelier` dans `blasons.json` et `personnages.json`), dont la note sous la carte dit ce qui manque. À ajuster à la main dans l'Atelier (cliquer l'écu de la carte) : Grenade, Séville, Irak, Karthli, Hedjaz, Glaris, Schaffhouse, Appenzell Rhodes-Extérieures, Arménie, Croatie, Danemark, Hongrie, Liechtenstein, Suède, Ascanie, Margrethe II, Carafa, Fuchs, Kiszka, Oxenstierna, Thuresdotter, Pierre III, Constantin et Michel Nikolaïevitch, Maria Nikolaïevna, Adolphe-Frédéric, Charles XIII, Georges Ier de Grèce, Georges de Danemark, Gloucester, Albert de Saxe-Cobourg, Léopold Ier, Frédéric V, Charles VII, Louise et René II de Lorraine.
    - *Figures encore à trouver* : branche d'épine (Carafa), âne couché (Karthli), aigle bicéphale tenant sceptre et orbe, colombe de Chypre dont le blasonnement ne dit pas l'émail.
-   - *Constructions encore absentes* : sceptre et épée de natures différentes passés en sautoir, meubles sur une bordure, barres ondées, parti d'un tranché sur le tout, quartiers à plus de quatre figures, nombre exact de cœurs (neuf) autour de lions, blason à plusieurs écus accolés.
+   - *Constructions encore absentes* : sceptre et épée de natures différentes passés en sautoir, barres ondées, parti d'un tranché sur le tout, quartiers à plus de quatre figures, nombre exact de cœurs (neuf) autour de lions, blason à plusieurs écus accolés.
 2. **Calage des couronnes des bêtes** : fait (octobre 2026) pour les 38 bêtes, à la main avec `tools/couronnes.html` ; la couronne est dans le même repère que la figure, elle suit donc sa taille, son déplacement et son angle dans l'Atelier. L'outil reste là pour reprendre une bête (clic, flèches, molette, « Copier les ancrages modifiés », puis coller les valeurs dans `data/atelier.json`).
 
 ## Limites connues
@@ -394,20 +411,24 @@ Reste de la liste de travail de l'Atelier, dans l'ordre où on la reprendrait :
   chacune leur carte. Le « Califat chérifien » est devenu le royaume du Hedjaz (blasonnement de Hubert de Vries, d'après les billets de 1924 ; aucune source lue ne donne d'armes au califat de 1924).
   Gregers Matsson porte les armes que donne le *Svenskt biografiskt lexikon* (d'azur à la fleur de lis d'or) : le seul fichier de Commons qui les montre droites est celui de la famille Lillie
   de 1625, aux émaux inverses ; la carte échange l'or et l'azur à l'affichage (champ `filtre`, assets/cartes.js) et le dit.
-- **Petits écrans** : toutes les pages tiennent en 375 px, mais l'Atelier, avec ses nombreuses commandes, reste un long formulaire sur téléphone.
-- **Les images viennent de Wikimedia Commons** : les pages ne sont pas autonomes, et un fichier renommé ou supprimé là-bas manque ici.
-  `check_commons.py` le signale ; copier les images dans le dépôt, avec leurs crédits, les rendrait indépendantes.
+- **Petits écrans** : toutes les pages tiennent en 375 px, mais l'Atelier, avec ses nombreuses commandes, reste un long formulaire sur téléphone ;
+  une vignette de l'écu reste en bas de l'écran quand l'aperçu en sort, pour voir l'effet de chaque réglage.
+- **Les images viennent de Wikimedia Commons, copiées dans `img/c/`** (depuis décembre 2026) : le site ne les demande plus à Commons,
+  et une galerie de mille écus ne bute plus sur son limiteur de débit. Chaque copie garde le crédit et le lien de sa page Commons.
+  Une carte nouvelle demande `python3 tools/images.py` (check_data le rappelle) ; si une copie manque quand même, l'image se rabat sur Commons.
+  `check_commons.py` dit toujours si un fichier est renommé ou change de licence là-bas.
 - **Sources** : elles sont citées par ouvrage, presque toujours sans numéro de page (le format `{ "id", "p" }` existe, mais n'est pas encore utilisé) ;
   certaines lignées s'appuient surtout sur Wikipédia. Le chapitre « Brisures » et les entrées du glossaire ajoutées avec lui (canton, pairle, sur le tout,
   cabré, accompagné, accosté, cantonné, chargé, rangé en, semé, plain) reposent sur des pages de Wikipédia, lues puis reformulées — leurs désaccords avec
   d'autres sources sont signalés dans le texte —, sans renvoi aux pages de Joubert ni de Pastoureau : le curateur a choisi (octobre 2026) de ne pas en ajouter.
 - **Le CSS de `lignees.html` reste dans la page** : quatre de ses règles renvoient par `url(#…)` à des dégradés définis dans la page, ce que
   les navigateurs n'interprètent pas tous de la même manière depuis une feuille de style externe.
-- **Le code n'a pas de licence propre** : `LICENSE` ne couvre que les textes et les figures originales.
 - **Le lecteur de blasonnement** ne comprend que ce que l'Atelier sait dessiner : un peu plus d'un tiers des blasonnements des galeries (57 sur 141). Il lit les attributs des bêtes en liste
   (« armé, lampassé et vilené de gueules » : l'Atelier les colore d'un seul émail, et le dit), la couronne d'un lion (« lion couronné d'or »), « du champ », « aux trois… », les quartiers séparés par des virgules. Il ne lit pas une bordure autour d'une croix-meuble, les attitudes que l'Atelier ne dessine pas (ours dressé, bouquetin saillant…), ni les meubles absents de l'Atelier (harpe, sceptre, crosse, faisceau…), ni « de l'un en l'autre ».
   Il ne lit pas les ornements (couronne, heaume, cimier, supports). Il pose « 2 et 1 » pour trois meubles dont le texte ne dit pas la disposition, et le dit.
-- **L'Atelier** : encore peu d'attitudes — une ou deux par bête, « saillant » pour le bouquetin, la chèvre et la biche seulement ; « issant » ne se dit que d'un meuble seul, sans pièce, et sort toujours de la pointe ; le manteau et le pavillon sont une silhouette unique, de proportions fixes (ni armes sur les côtés, ni toque des pairs) ; le fuselé a des proportions fixes ; pas de losangé, d'emmanché, de fretté ni de vairé comme champs.
+- **L'Atelier** : encore peu d'attitudes — une ou deux par bête, « saillant » pour le bouquetin, la chèvre et la biche seulement ; « issant » ne se dit que d'un meuble seul, sans pièce, et sort toujours de la pointe ; le manteau et le pavillon sont une silhouette unique, de proportions fixes (ni armes sur les côtés, ni toque des pairs) ; le fuselé a des proportions fixes ; le losangé et le vairé existent comme champs, pas le fretté ni l'emmanché.
+  Des meubles se posent sur la bordure (« à la bordure de sable chargée de huit besants d'or », ou « besantée d'or », lue comme huit besants),
+  sur l'écu entier, une moitié ou un quartier ; le vivré existe comme trait de partition (« coupé vivré ») et comme bord de pièce.
 - **Pièces, alliances, hérauts** : les chapitres « Pièces » (sauf son premier article), « Blasonnement » (sauf le premier), « Alliances » et « Hérauts et armoriaux », l'article sur le cimier,
   le cri et la devise reposent sur des pages de Wikipédia lues puis reformulées (leurs désaccords sont signalés, ceux de Wikipédia avec elle-même compris), pas sur Joubert ni Pastoureau.
 - **L'arbre de la transmission des armes** n'est pas une généalogie : il ne suit que les passages qui changent un écu, avec une ligne principale par nœud ; une raison n'y est écrite que si une page lue la donne (une trentaine de passages disent encore « raison non établie »). Les branches capétiennes reprennent la classification de la page « Armorial des Capétiens », qui ne dit rien de la parenté entre personnes au-delà de la présentation du fondateur de chaque branche.

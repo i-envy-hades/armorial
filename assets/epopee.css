@@ -45,8 +45,8 @@ body.epic .mast.solid .search svg{color:var(--ink-soft)}
 
 /* ---------- héros plein écran ---------- */
 body.epic .hero{
-  min-height:100vh;min-height:100svh;display:grid;place-items:center;
-  padding:clamp(5.5rem,12vh,8rem) clamp(1rem,4vw,2rem) clamp(7.5rem,16vh,9rem);
+  min-height:clamp(560px,82vh,860px);min-height:clamp(560px,82svh,860px);display:grid;place-items:center;   /* le haut du premier chapitre paraît dès le premier écran */
+  padding:clamp(5rem,10vh,7rem) clamp(1rem,4vw,2rem) clamp(6rem,13vh,8rem);
   color:#f3e6c4;background:var(--night);border-bottom:0;isolation:isolate;
 }
 .hero-bg{

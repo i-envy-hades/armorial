@@ -554,6 +554,7 @@ const CONTOURS = {
   engrele:  { par: false, h: 1,   l: 2.8 },
   cannele:  { par: false, h: 1,   l: 2.8 },
   denche:   { par: false, h: 1,   l: 2.2 },
+  vivre:    { par: true,  h: .9,  l: 2.6 },
 };
 
 /* De A à B (le stylo est déjà en A) : n motifs du style `style`, de hauteur a.
@@ -574,6 +575,7 @@ function bordDecore(A, B, n, style, a, cote){
       case "onde":     d += `Q${at(.25, a)} ${at(.5, 0)}Q${at(.75, -a)} ${at(1, 0)}`; break;
       case "dancette": d += `L${at(.25, a / 2)}L${at(.75, -a / 2)}L${at(1, 0)}`; break;
       case "denche":   d += `L${at(.5, a)}L${at(1, 0)}`; break;
+      case "vivre":    d += `L${at(.25, a)}L${at(.75, -a)}L${at(1, 0)}`; break;     // un zigzag aigu, plus serré que le dancetté
       case "nebule":   d += `A${f(c / 4)},${f(a)} ${rot} 0 ${cote > 0 ? 1 : 0} ${at(.5, 0)}A${f(c / 4)},${f(a)} ${rot} 0 ${cote > 0 ? 0 : 1} ${at(1, 0)}`; break;
       case "engrele":  d += `A${f(c / 2)},${f(a)} ${rot} 0 ${cote > 0 ? 0 : 1} ${at(1, 0)}`; break;
       case "cannele":  d += `A${f(c / 2)},${f(a)} ${rot} 0 ${cote > 0 ? 1 : 0} ${at(1, 0)}`; break;

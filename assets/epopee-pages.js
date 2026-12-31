@@ -22,9 +22,9 @@
   /* image du bandeau et du pied de page : chargées après la page, elles apparaissent en fondu */
   const charge = (url, ok) => { if(!url) return; const i = new Image(); i.onload = () => ok(url); i.src = url; };
   if(bg) charge(bg.dataset.img, u => { bg.style.backgroundImage = `url("${u}")`; bg.classList.add("on"); });
-  /* une vidéo d'ambiance (data-video) : seulement sur grand écran, sans « réduire les animations » ni économie de données ;
+  /* une vidéo d'ambiance (data-video) : seulement sur grand écran, sans « réduire les animations », ni économie de données, ni connexion lente (2G, 3G) ;
      elle se pose sur l'image, qui reste l'affiche, et s'arrête quand le bandeau sort de l'écran */
-  if(bg && bg.dataset.video && !reduce && !matchMedia("(max-width:700px)").matches && !(navigator.connection && navigator.connection.saveData)){
+  if(bg && bg.dataset.video && !reduce && !matchMedia("(max-width:700px)").matches && !(navigator.connection && (navigator.connection.saveData || /(^|-)[23]g$/.test(navigator.connection.effectiveType || "")))){
     const v = document.createElement("video");
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
     v.src = bg.dataset.video;

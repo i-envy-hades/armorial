@@ -27,7 +27,7 @@ const PIECES = {
 const BRO_OK = new Set(["fasce", "pal", "bande", "barre", "chevron", "croix", "sautoir", "pairle", "cotice"]);
 const ALESEE_OK = new Set(["fasce", "pal", "bande", "barre", "chevron", "sautoir"]);          // la croix alésée est un meuble de l'Atelier
 /* le bord d'une pièce, tel qu'on le blasonne ; les tracés sont dans assets/blason.js (CONTOURS) */
-const CONTOUR_NOM = { onde: "ondé", nebule: "nébulé", dancette: "dancetté", engrele: "engrêlé", cannele: "cannelé", denche: "denché", alesee: "alésé" };
+const CONTOUR_NOM = { onde: "ondé", nebule: "nébulé", dancette: "dancetté", engrele: "engrêlé", cannele: "cannelé", denche: "denché", vivre: "vivré", alesee: "alésé" };
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 /* positions des meubles [x, y, échelle, rotation] dans le repère de l'écu (200 × 252) */
 const B = 38.3;
@@ -131,6 +131,8 @@ const LAYOUT = {
 };
 /* bordure et orle n'ont pas de disposition propre (LAYOUT vide, mais présent : on peut y poser des meubles « autour ») ; ils suivent celles du champ plein (PLEIN) */
 for (const p of ["bordure", "orle"]) LAYOUT[p] = {};
+/* sur la bordure : les nombres qu'on y lit ; les places se calculent le long du contour (bordurePts, assets/dessin.js) */
+LAYOUT["sur-bordure"] = Object.fromEntries([6, 8, 10, 12, 16].map(n => [n, Array.from({ length: n }, () => [100, 126, .1])]));
 /* « … et en pointe de … » (cp) : les seconds meubles sous la fasce (Galicie-Lodomérie : un choucas en chef, trois couronnes en pointe) */
 const CP_POINTE = { 1: [[100, 192, .34]], 2: [[70, 186, .28], [130, 186, .28]], 3: [[66, 176, .27], [134, 176, .27], [100, 212, .24]] };
 const VERBE = { croix: "cantonné", sautoir: "cantonné", pal: "accosté" };

@@ -40,6 +40,7 @@
   cartes.sort((x, y) => x.note - y.note || x.nom.localeCompare(y.nom, "fr"));
   const tiers = Math.ceil(cartes.length / 3);
   const POOLS = { page: cartes.slice(0, tiers), chevalier: cartes.slice(tiers, 2 * tiers), heraut: cartes.slice(2 * tiers) };
+  $("#secours").textContent = JSON.stringify(Object.fromEntries(NIV.map(k => [k, POOLS[k].map(c => c.nom).sort((x, y) => x.localeCompare(y, "fr"))])), null, 1) + "\n";
   $("#niveaux").innerHTML = `${cartes.length} cartes lisibles : ${NIV.map(k => `<b>${k}</b> ${POOLS[k].length} (notes ${POOLS[k][0].note} à ${POOLS[k][POOLS[k].length - 1].note})`).join(" · ")}.
     <details><summary>Voir le classement</summary><table>${cartes.map(c => `<tr><td>${c.note}</td><td>${esc(c.nom)}</td><td>${esc(c.cat)}</td></tr>`).join("")}</table></details>`;
 

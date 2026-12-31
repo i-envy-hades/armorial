@@ -133,6 +133,15 @@
   const DIT_DETAIL = Tr({ ok: "dans l'écu", mid: "un proche, de la même famille", no: "absent" }, { ok: "on the shield", mid: "a close relative, of the same family", no: "absent" });
   $("#gdefs").innerHTML = globalDefs();
 
+  async function ecuDeSecours(n, niv) {
+    const S = await lisJson("data/secours.json");
+    const liste = (S[niv] || []).filter(x => PAR_NOM.has(x));
+    if (!liste.length) return null;
+    let a = 0x5ec0 + ["page", "chevalier", "heraut"].indexOf(niv) * 7919;           // mulberry32 : un ordre mélangé, fixe
+    const rnd = () => { a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    for (let i = liste.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [liste[i], liste[j]] = [liste[j], liste[i]]; }
+    return PAR_NOM.get(liste[(n - 1) % liste.length]);
+  }
   /* ---------- le tirage du jour : le document du jour, dans la base ---------- */
   const numAuj = Jour.numero();
   const demande = /^#n=(\d+)$/.exec(location.hash);
@@ -140,7 +149,10 @@
   const N = hors ? +demande[1] : numAuj;
   addEventListener("hashchange", () => { const h = /^#n=(\d+)$/.exec(location.hash); if (h && +h[1] !== N) location.reload(); });      // un autre écu passé, au même niveau : seule l'ancre change
   const tirage = await Jour.charge(N);
-  const cible = tirage.doc && tirage.doc.ecu ? PAR_NOM.get(tirage.doc.ecu[NIV]) : null;
+  let cible = tirage.doc && tirage.doc.ecu ? PAR_NOM.get(tirage.doc.ecu[NIV]) : null;
+  /* pas de carte pour ce jour (calendrier épuisé), ou la carte prévue a changé de nom depuis : l'écu de secours,
+     tiré de data/secours.json (les trois tiers de difficulté de tools/calendrier.html) dans un ordre fixe, le même pour tous */
+  if (!cible && tirage.doc) cible = await ecuDeSecours(N, NIV).catch(() => null);
   if (!cible) {
     if (hors && tirage.doc) $("#jeu-chargement").innerHTML = Tr(`L'écu n° ${N} n'est plus dans le jeu. <a href="./">Retour à l'écu du jour</a>`, `Shield #${N} is no longer in the game. <a href="en.html">Back to today's shield</a>`);
     else $("#jeu-chargement").textContent = tirage.doc ? Tr("L'écu de ce jour n'est plus dans le jeu : revenez demain.", "Today's shield is no longer in the game: please come back tomorrow.") : tirage.msg;
@@ -374,7 +386,7 @@
   const nb = x => x.toLocaleString(Tr("fr-FR", "en-GB"));
   /* ces points viennent de faire passer un seuil ? (le total les compte déjà : la partie est close) */
   const nouveauTitre = gagnes => { const t = Jour.totalPoints(), a = Jour.titre(t), b = Jour.titre(t - gagnes); return a && a !== b ? `<p class="res-titre">${Tr(`Vous voici ${a.nom} !`, `You are now ${a.nom}!`)}</p>` : ""; };
-  const imageDe = a => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(a.file)}?width=420`;
+  const imageDe = a => commonsImg(a.file, 420);
   function texteDePartage() {
     const lignes = J.essais.map(c => { const m = compare(c.t, cible.t); return COLS.map(k => EMOJI[m[k].cls]).join(""); });
     const nd = J.details.length;

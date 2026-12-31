@@ -278,6 +278,12 @@ dialog.jx-dlg p{margin:.45rem 0}
 .jx-legende .t{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:8px;font-weight:900;margin-right:.5rem}
 .t.ok{background:var(--ok-fond);color:#fff}.t.mid{background:var(--mid-fond);color:#3d2c00}.t.no{background:var(--no-fond);color:var(--no)}
 .jx-dlg-pied{font-size:.92rem;color:var(--j-doux)}
+.jx-etapes{margin:.4rem 0 .6rem;padding-left:1.4rem;display:grid;gap:.5rem}
+.jx-etapes li::marker{font-weight:900;color:var(--j-doux)}
+.jx-etapes .t{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:6px;font-weight:900;font-size:.85rem;vertical-align:-.15rem}
+.jx-plus{margin:.6rem 0 0;border-top:1px solid var(--j-bord);padding-top:.5rem}
+.jx-plus summary{cursor:pointer;font-weight:700;color:var(--j-doux)}
+.jx-plus p{font-size:.94rem}
 #dlg-aide .jx-go{width:100%;margin-top:.6rem}
 
 /* les statistiques */

@@ -144,7 +144,7 @@
     const choix = melange(rng, [{ a: cible, ok: true }, ...autres.map(a => ({ a, ok: false }))]).map(c => ({ ...c, texte: variante === "nom" ? nomLu(c.a) : blasonLuCarte(c.a) }));
     return { type: "reel", niv: 1, variante, cible, choix, indice: memeCat.length >= 3 ? cible.cat : "" };   // la rubrique n'est donnée que si elle n'élimine pas les autres réponses
   }
-  const imageReelle = a => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(a.file)}?width=320`;
+  const imageReelle = a => commonsImg(a.file, 320);
 
   /* ---------- les exercices proposés ---------- */
   const EXOS = {

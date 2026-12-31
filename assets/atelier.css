@@ -156,3 +156,8 @@ body.defi .hors-defi,body.defi #blz,body.defi #orn,body.defi #origine,body.defi 
 .defi-ecu{display:block;width:120px;height:auto;margin:.2rem auto}
 .defi-copie{min-height:1.2em;font-size:.85rem;color:#26763a}
 .defi-prochain{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+
+/* la vignette de l'écu, sur téléphone, quand l'aperçu est sorti de l'écran (assets/atelier.js, MINI) */
+#mini-ecu{position:fixed;right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));z-index:40;width:74px;height:90px;padding:6px;border-radius:14px;border:1px solid var(--rule);background:var(--vellum-2);box-shadow:0 8px 22px rgba(30,20,10,.28);cursor:pointer}
+#mini-ecu svg{width:100%;height:100%;display:block}
+#mini-ecu[hidden]{display:none}

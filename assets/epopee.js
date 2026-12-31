@@ -11,7 +11,7 @@
   /* ---- la vidéo du bandeau (2,5 Mo) ne se charge que si elle sert : écran large, mouvement permis, pas d'économie de données ;
      sinon le fond reste l'affiche (assets/epopee/tournoi-ecus.jpg), déjà préchargée ---- */
   const video = document.querySelector(".hero-bg video");
-  if(video && !reduce && !matchMedia("(max-width:700px)").matches && !(navigator.connection && navigator.connection.saveData)){
+  if(video && !reduce && !matchMedia("(max-width:700px)").matches && !(navigator.connection && (navigator.connection.saveData || /(^|-)[23]g$/.test(navigator.connection.effectiveType || "")))){
     video.preload = "auto";
     video.play().catch(() => {});
   }

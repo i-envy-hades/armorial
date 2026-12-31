@@ -821,6 +821,20 @@ def devine_au_clavier(page, nom):
     page.wait_for_selector("#jeu-liste li", state="visible", timeout=3000)
     page.keyboard.press("Enter"); page.keyboard.press("Enter")
 
+def test_jeu_secours(browser, base):
+    """un jour absent de la base (calendrier épuisé) : l'Écu du jour prend sa carte dans data/secours.json, au lieu de s'arrêter"""
+    import datetime
+    n = (datetime.date.today() - datetime.date(2026, 10, 9)).days + 1 - 5            # un jour passé sans document dans le faux Firebase
+    secours = json.loads((ROOT / "data" / "secours.json").read_text(encoding="utf-8"))
+    page, erreurs = ouvre(browser, base, f"index.html#n={n}", "#jeu-ecu svg")
+    nom = page.evaluate("EcuDuJour.cible && EcuDuJour.cible.nom")
+    verifie(nom in secours["chevalier"], f"jeu de secours : un jour absent de la base prend un écu de la liste de secours ({nom})")
+    page2, _ = ouvre(browser, base, f"index.html#n={n}", "#jeu-ecu svg")
+    verifie(page2.evaluate("EcuDuJour.cible.nom") == nom, "jeu de secours : le même écu pour tous, à chaque visite")
+    erreurs = [e for e in erreurs if "/documents/jours/" not in e and "status of 404" not in e]      # le jour absent : la base répond 404, c'est le cas testé
+    verifie(not erreurs, f"jeu de secours : aucune erreur ({erreurs[:2]})")
+    page.context.close(); page2.context.close()
+
 def test_jeu(browser, base):
     page, erreurs = ouvre(browser, base, "index.html", "#jeu-grille:not([hidden])")
     page.wait_for_selector("#jeu-ecu svg", timeout=10000)
@@ -1589,6 +1603,7 @@ def main():
                        ("boutons personnages", lambda: test_boutons(browser, base, "personnages.html", "personnages.json", PERSONNAGES_LISIBLES, PERSONNAGES_REFUSES, "personnages")),
                        ("partir d'un blason réel", lambda: test_partir(browser, base)),
                        ("jeu", lambda: test_jeu(browser, base_en_ligne)),
+                       ("jeu de secours", lambda: test_jeu_secours(browser, base_en_ligne)),
                        ("maisons", lambda: test_maisons(browser, base_en_ligne)),
                        ("archives", lambda: test_archives(browser, base_en_ligne)),
                        ("mon armorial et image", lambda: test_mon_armorial_et_image(browser, base_en_ligne)),

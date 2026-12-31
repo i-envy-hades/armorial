@@ -19,6 +19,8 @@ rules_version = '2';
 //   jours/{n}                       les jeux du jour n (ouvre, ecu, graine) : lisible le jour venu, pas avant ; écrit par le curateur
 //   retours/{id}                    le formulaire de retour (type, message, page, langue, email, cree) : tout le monde peut en créer un,
 //                                   sans compte ; seul le curateur le lit et l'efface
+//   visites/{AAAA-MM-JJ}            les visites d'un jour : un compteur par page (p_<page>) et par partie finie (fin_<jeu>), rien d'autre ;
+//                                   chacun ne peut qu'ajouter 1 à un compteur ; seul le curateur les lit (tools/visites.html)
 //   maisons/{code}                  un classement entre amis (nom, cree) : se lit avec son code, ne se liste pas, ne se modifie pas ;
 //                                   aucune donnée personnelle. Un nom déplacé s'efface à la main, dans la console.
 
@@ -95,6 +97,19 @@ service cloud.firestore {
         && request.resource.data.langue in ['fr', 'en']
         && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 120))
         && request.resource.data.cree is timestamp;
+    }
+
+    // les visites : aucun identifiant, aucune donnée personnelle, seulement des nombres ; une écriture ajoute 1 à un seul compteur
+    function compteur(k) { return k is string && k.matches('^[a-z][a-z0-9_]{0,40}$'); }
+    function plusUn(apres, avant, k) { return compteur(k) && apres[k] == avant.get(k, 0) + 1; }
+    match /visites/{jour} {
+      allow read: if connecte() && request.auth.uid == 'Ee4MGvZqrHaOcMyCXWP2ZfCOZXu1';
+      allow create: if jour.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$')
+        && request.resource.data.keys().size() == 1
+        && plusUn(request.resource.data, {}, request.resource.data.keys()[0]);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && request.resource.data.size() <= 150
+        && plusUn(request.resource.data, resource.data, request.resource.data.diff(resource.data).affectedKeys().toList()[0]);
     }
 
     match /maisons/{code} {

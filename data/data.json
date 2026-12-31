@@ -761,6 +761,15 @@
       ]
     },
     {
+      "nom": "Coupé vivré",
+      "en": "per fess vivre",
+      "kind": "coupe-vivre",
+      "t": [
+        "Gules",
+        "Argent"
+      ]
+    },
+    {
       "nom": "Tiercé en pal",
       "en": "tierced per pale",
       "kind": "tierce-pal",

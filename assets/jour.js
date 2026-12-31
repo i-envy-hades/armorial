@@ -24,6 +24,10 @@ const Jour = (() => {
   const compteARebours = () => { const s = avantDemain(); return `${String(Math.floor(s / 3600)).padStart(2, "0")} h ${String(Math.floor(s / 60) % 60).padStart(2, "0")} min ${String(s % 60).padStart(2, "0")} s`; };
 
   /* ---------- le document du jour ---------- */
+  /* le jour de secours : si le curateur n'a pas écrit ce jour dans la base (calendrier épuisé), les jeux ne s'arrêtent pas.
+     Le hasard du jour se tire alors du seul numéro (le même pour tous), et l'Écu du jour prend sa carte dans data/secours.json
+     (assets/jeu.js). Ces jours-là sont prévisibles par qui lit le dépôt : c'est un filet, pas un calendrier. */
+  const secours = n => ({ secours: true, graine: Math.imul((n >>> 0) ^ 0x9e3779b9, 0x85ebca6b) >>> 0 });
   const docs = new Map();
   /* { doc } si le jour est ouvert ; { manque: "hors-ligne" | "ferme" | "erreur", msg } sinon */
   async function charge(n) {
@@ -32,7 +36,7 @@ const Jour = (() => {
     let r;
     if (!Compte.enLigne || !Compte.jour) r = { manque: "hors-ligne", msg: Tr("Les jeux du jour se tirent de la base en ligne de l'Armorial, qui n'est pas configurée ici.", "The daily games come from the Armorial's online database, which isn't set up here.") };
     else {
-      try { const d = await Compte.jour(n); r = d ? { doc: d } : { manque: "ferme", msg: Tr("Les jeux de ce jour ne sont pas encore prêts : revenez un peu plus tard.", "Today's games aren't ready yet: please come back a little later.") }; }
+      try { const d = await Compte.jour(n); r = d ? { doc: d } : { doc: secours(n), secours: true, manque: "ferme", msg: Tr("Les jeux de ce jour ne sont pas encore prêts : revenez un peu plus tard.", "Today's games aren't ready yet: please come back a little later.") }; }
       catch (e) { r = { manque: "erreur", msg: Tr(`Les jeux du jour n'ont pas pu se charger (${e.message}).`, `The daily games couldn't load (${e.message}).`) }; }
     }
     if (r.doc) docs.set(n, r);
@@ -143,7 +147,7 @@ const Jour = (() => {
       relit() { C = Compte.carnet(jeu) || C; return C; },
       jour: n => C.jours[n] || null,
       garde(n, j) { C.jours[n] = j; Compte.enregistre(jeu, C); },
-      clos(n, j) { const deja = C.jours[n] && C.jours[n].fini; if (!deja) applique(jeu, C.stats, n, j); C.jours[n] = j; Compte.enregistre(jeu, C); },
+      clos(n, j) { const deja = C.jours[n] && C.jours[n].fini; if (!deja) { applique(jeu, C.stats, n, j); if (typeof compteVisite === "function") compteVisite(`fin_${jeu}`); } C.jours[n] = j; Compte.enregistre(jeu, C); },
       serie() { return C.stats.dernierGagne >= numero() - 1 ? C.stats.serie : 0; },
     };
   }

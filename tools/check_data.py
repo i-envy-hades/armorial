@@ -8,7 +8,8 @@ Sans dépendance (Python 3 seul). Contrôle, dans l'ordre :
   5. l'Atelier (data/atelier.json) : meubles, noms (le lecteur de blasonnement les reconnaît : pas de doublon), ornements, fichiers ;
   6. les pages HTML et les scripts : balises équilibrées, pas de coquille dans les gabarits
      (par exemple « <div, »), fichiers liés présents, menu cohérent avec assets/chrome.js ;
-  7. le prérendu (tools/prerendu.py) : le texte écrit dans les pages pour les moteurs de recherche suit leurs données.
+  7. le prérendu (tools/prerendu.py) : le texte écrit dans les pages pour les moteurs de recherche suit leurs données ;
+  8. les copies des images de Commons (img/c/, tools/images.py) : aucune ne manque ; la liste de secours du jeu (data/secours.json).
 Code de sortie 1 s'il y a une erreur ; les avertissements n'en provoquent pas."""
 import html.parser, json, pathlib, re, sys, unicodedata
 
@@ -394,6 +395,18 @@ for pg in prerendu.PAGES:
     if prerendu.empreinte_ecrite(pg) != {prerendu.empreinte(pg)}:
         # Blasons réels garde ce texte au chargement : en retard, ce sont les visiteurs, et pas seulement les moteurs, qui verraient d'anciennes cartes
         (err if "adresse" in prerendu.PAGES[pg] else warnings.append)(f"{pg}: prérendu en retard sur ses données (lancer python3 tools/prerendu.py avant de publier)")
+
+# les images de Commons copiées dans img/c/ : le site ne les demande plus à Commons
+import images as _images
+for _n in sorted(_images.images()):
+    if not (_images.DOSSIER / _images.nom_image(_n)).exists():
+        err(f"img/c/{_images.nom_image(_n)} : copie absente de « {_n} » (lancer python3 tools/images.py)")
+
+# la liste de secours de l'Écu du jour (tools/calendrier.html) : des noms de cartes qui existent encore
+_noms = {c.get("nom") for f in ("blasons.json", "personnages.json") for c in load("data/" + f)}
+_sec = load("data/secours.json")
+_perdus = [n for k in ("page", "chevalier", "heraut") for n in _sec.get(k, []) if n not in _noms]
+if _perdus: warnings.append(f"data/secours.json : {len(_perdus)} carte(s) qui n'existent plus ({', '.join(_perdus[:5])}) — la recopier depuis tools/calendrier.html")
 
 for w in warnings: print("avertissement :", w)
 print("\n".join(errors) or "OK")

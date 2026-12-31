@@ -127,19 +127,18 @@
 <dialog class="jx-dlg" id="dlg-aide" aria-labelledby="dlg-aide-t">
   <button type="button" class="jx-x" data-fermer aria-label="Fermer">×</button>
   <h2 id="dlg-aide-t">Comment jouer ?</h2>
-  <p>Un écu est caché : <b>trouvez à qui sont ces armes</b>. Tapez le nom d'un État, d'une province, d'une maison ou d'un personnage, et choisissez-le dans la liste.</p>
-  <p>Pas d'idée ? <b>Demandez un détail</b> : un émail (gueules), une partition (écartelé), une pièce (croix), un meuble (lion). La page dit s'il est dans l'écu mystère, <b>sans vous coûter d'essai</b> ; seules les armes proposées comptent comme essais. Mais chaque détail retire des points.</p>
-  <p>Trois niveaux, un écu chacun : <b>Écuyer</b> (des armes simples et connues, huit essais), <b>Chevalier</b> (six essais), <b>Seigneur</b> (les plus difficiles, cinq essais, sans la rubrique).</p>
-  <p><b>Les points</b> : un écu trouvé du premier coup vaut 100 points ; chaque essai en plus en retire 15, chaque détail 3, et une victoire en rapporte toujours au moins 10. Le résultat est multiplié par 1,5 au niveau Chevalier et par 2 au niveau Seigneur. Une défaite ne rapporte rien. Vos points vous donnent un titre : <b>poursuivant d'armes</b>, <b>héraut</b>, <b>maréchal d'armes</b>, puis <b>roi d'armes</b>. Le classement de la semaine repart de zéro chaque lundi, et le premier de la semaine passe au tableau d'honneur. Avec un compte, fondez une <b>maison</b> ou rejoignez-en une avec son code : un petit classement entre amis.</p>
-  <p>Chaque réponse montre ses armes et les compare à l'écu mystère, case par case :</p>
-  <ul class="jx-legende">
-    <li><span class="t ok">✓</span> identique</li>
-    <li><span class="t mid">≈</span> proche : un émail ou un meuble en commun, ou de la même famille</li>
-    <li><span class="t no">✗</span> différent</li>
-  </ul>
-  <p>L'écu mystère se dévoile peu à peu : d'abord sa seule silhouette, puis ses partitions, ses pièces, et ses meubles au troisième essai. Les <b>émaux</b> (les couleurs du blason) que vous trouvez s'y allument ; les autres restent gris.</p>
-  <p>Vraiment bloqué ? « Abandonner », sous la saisie, révèle l'écu : la partie compte alors comme perdue.</p>
-  <p class="jx-dlg-pied">De nouveaux écus chaque jour à minuit (heure de Paris), les mêmes pour tous. Ceux des jours passés se rejouent, hors concours, dans « Les écus passés ». Coincé ? <a href="encyclopedie.html">L'encyclopédie</a> est là pour ça.</p>
+  <ol class="jx-etapes">
+    <li><b>Devinez à qui sont ces armes</b> : tapez un État, une province, une maison ou un personnage, et choisissez-le dans la liste.</li>
+    <li>Chaque réponse se compare à l'écu mystère, case par case : <span class="t ok">✓</span> identique, <span class="t mid">≈</span> proche, <span class="t no">✗</span> différent. L'écu se dévoile peu à peu.</li>
+    <li>Pas d'idée ? <b>Demandez un détail</b> (un émail, une pièce, un meuble) : il ne coûte pas d'essai, seulement quelques points.</li>
+  </ol>
+  <p>Trois niveaux, un écu chacun : <b>Écuyer</b> (8 essais), <b>Chevalier</b> (6), <b>Seigneur</b> (5). De nouveaux écus chaque jour à minuit, heure de Paris, les mêmes pour tous.</p>
+  <details class="jx-plus">
+    <summary>Les règles en détail</summary>
+    <p><b>Les points</b> : un écu trouvé du premier coup vaut 100 points ; chaque essai en plus en retire 15, chaque détail 3, et une victoire en rapporte toujours au moins 10. Le résultat est multiplié par 1,5 au niveau Chevalier et par 2 au niveau Seigneur. Une défaite ne rapporte rien. Vos points vous donnent un titre : <b>poursuivant d'armes</b>, <b>héraut</b>, <b>maréchal d'armes</b>, puis <b>roi d'armes</b>. Le classement de la semaine repart de zéro chaque lundi, et le premier de la semaine passe au tableau d'honneur. Avec un compte, fondez une <b>maison</b> ou rejoignez-en une avec son code : un petit classement entre amis.</p>
+    <p><b>Proche</b> veut dire un émail ou un meuble en commun, ou de la même famille. L'écu mystère montre d'abord sa seule silhouette, puis ses partitions, ses pièces, et ses meubles au troisième essai. Les <b>émaux</b> (les couleurs du blason) que vous trouvez s'y allument ; les autres restent gris. Au niveau Seigneur, la rubrique de l'écu n'est pas donnée.</p>
+    <p>Vraiment bloqué ? « Abandonner », sous la saisie, révèle l'écu : la partie compte alors comme perdue. Les écus des jours passés se rejouent, hors concours, dans « Les écus passés ». Et <a href="encyclopedie.html">l'encyclopédie</a> est là pour vous aider.</p>
+  </details>
   <button type="button" class="jx-go" data-fermer>C'est parti !</button>
 </dialog>
 
@@ -169,7 +168,7 @@
 
 <footer class="jx-pied">
   <p><b>L'Armorial</b> — le jeu du jour et <a href="encyclopedie.html">l'encyclopédie du blason</a>. Les armes mystères et les réponses sont dessinées par le moteur de l'<a href="atelier.html">Atelier</a>, d'après le blasonnement des cartes de Blasons réels et de Personnages ; l'image réelle montrée à la fin vient de Wikimedia Commons, créditée sous la réponse.</p>
-  <p>Par défaut rien n'est envoyé nulle part : vos essais, vos scores et votre profil restent dans ce navigateur. Le formulaire de retour envoie seulement ce que vous y écrivez. Si vous créez un compte en ligne (facultatif, avec Google ou un e-mail), votre e-mail, votre pseudo, vos armes, vos scores et votre bibliothèque sont conservés par Firebase (Google) ; votre e-mail ne sert à vous écrire que si vous cochez la case des nouvelles, et vous pouvez tout supprimer depuis votre profil. Composition de la page sous licence <b>CC BY-SA 4.0</b>.</p>
+  <p>Vos essais, vos scores et votre profil restent dans ce navigateur. Le site compte seulement ses visites, sans rien qui vous identifie (ni cookie ni identifiant : « une visite de plus sur cette page, aujourd'hui »), et pas du tout si votre navigateur demande de ne pas être suivi. Le formulaire de retour envoie seulement ce que vous y écrivez. Si vous créez un compte en ligne (facultatif, avec Google ou un e-mail), votre e-mail, votre pseudo, vos armes, vos scores et votre bibliothèque sont conservés par Firebase (Google) ; votre e-mail ne sert à vous écrire que si vous cochez la case des nouvelles, et vous pouvez tout supprimer depuis votre profil. Composition de la page sous licence <b>CC BY-SA 4.0</b>.</p>
 </footer>
 
 <div id="gdefs"></div>

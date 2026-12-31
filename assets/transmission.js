@@ -12,8 +12,8 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const plie = s => String(s).toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[̀-ͯ]/g, "");
   const gu = s => Tr(`«&nbsp;${s}&nbsp;»`, `“${s}”`);
-  const FP = "https://commons.wikimedia.org/wiki/Special:FilePath/", PG = "https://commons.wikimedia.org/wiki/File:";
-  const vignette = (f, w) => FP + encodeURIComponent(f) + "?width=" + w;
+  const PG = "https://commons.wikimedia.org/wiki/File:";
+  const vignette = (f, w) => commonsImg(f, w);
 
   const TYPES = {
     cadette: { nom: Tr("Branche cadette", "Cadet branch"), court: Tr("Cadette", "Cadet"), c: "#8e1b18", txt: Tr("Un fils ou un frère du roi garde ses armes et y met une marque (une brisure), ou prend celles de son fief.", "A son or brother of the king keeps his arms and adds a mark (a difference), or takes those of his fief.") },
