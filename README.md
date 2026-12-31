@@ -63,7 +63,7 @@ firebase deploy --only hosting      # depuis la racine du dépôt, une fois conn
 Le CLI Firebase demande Node.js ; il n'est pas dans le dépôt. Sur la machine du curateur, il est dans `~/.local/share/armorial-node/`
 (`~/.local/share/armorial-node/firebase deploy --only hosting`). Sur une autre machine : installer Node.js, puis `npm install -g firebase-tools`.
 Quotas gratuits : 10 Go stockés, environ 360 Mo de transfert par jour — les vidéos de `assets/epopee/` sont le plus gros poste.
-L'ancienne adresse GitHub Pages (`i-envy-hades.github.io/armorial/`) redirige vers le site actuel (première ligne de `assets/chrome.js`).
+L'ancienne adresse GitHub Pages (`i-envy-hades.github.io/armorial/`) redirige vers le site actuel en gardant le chemin : GitHub Pages ne publie plus `main`, mais la branche `gh-pages`, qui ne contient que la page de redirection (`index.html` et `404.html`). La première ligne de `assets/chrome.js` fait la même redirection, pour les copies anciennes.
 Après un changement de domaine : mettre à jour les adresses canoniques (`<link rel="canonical">`, `og:url`, `sitemap.xml`, `robots.txt`) et les « Sites web » autorisés de la clé web (`tools/firebase/SETUP.md`, étape 5).
 
 ## Organisation du dépôt
